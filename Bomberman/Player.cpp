@@ -27,20 +27,20 @@ void Player::MovePlayer(sf::Vector2f deplacement, float dt)
 	position += deplacement * dt;
 }
 
-void Player::ClampPlayer(sf::Vector2u max)
+void Player::ClampPlayer(sf::Vector2f max)
 {
-	if (position.x < 0)
+	if (position.x < 0 + (size.x / 2))
 	{
-		position.x = 0;
+		position.x = 0 + (size.x / 2);
 	}
 	else if (position.x > max.x)
 	{
 		position.x = max.x;
 	}
 
-	if (position.y < 0)
+	if (position.y < 0 + (size.y / 2))
 	{			 
-		position.y = 0;
+		position.y = 0 + (size.y / 2);
 	}
 	else if (position.y > max.y)
 	{
