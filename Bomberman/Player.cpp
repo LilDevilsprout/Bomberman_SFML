@@ -1,13 +1,13 @@
 #include "Player.h"
 
 Player::Player()
-	:position({ 150.f , 150.f }), isAlive(true), canDropBomb(true), timer(0.f), timeUntilBomb(1.5f)
+	:position({ 150.f , 150.f }), isAlive(true), canDropBomb(true), timer(0.f), timeUntilBomb(1.5f), size({100, 200})
 {
 	std::cout << "Player has been created" << std::endl;
 }
 
-Player::Player(sf::Vector2f position)
-	:position(position), isAlive(true), canDropBomb(true), timer(0.f), timeUntilBomb(1.5f)
+Player::Player(sf::Vector2f position, sf::Vector2f size)
+	:position(position), isAlive(true), canDropBomb(true), timer(0.f), timeUntilBomb(1.5f), size(size)
 {
 	std::cout << "Player has been created at " << position.x << " , " << position.y << std::endl;
 }
@@ -48,7 +48,7 @@ void Player::ClampPlayer(sf::Vector2u max)
 	}
 }
 
-void Player::Draw(sf::RenderWindow& window, sf::Vector2f size)
+void Player::Draw(sf::RenderWindow& window)
 {
 	sf::RectangleShape shape;
 	shape.setSize(size / 2.f);

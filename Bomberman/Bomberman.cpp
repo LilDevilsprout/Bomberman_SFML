@@ -4,7 +4,7 @@
 
 int main()
 {
-    Player player{ sf::Vector2f { 500, 500} };
+    Player player{ sf::Vector2f { 500, 500} , sf::Vector2f { 100, 200 } };
 
     sf::RenderWindow window(sf::VideoMode({ 1920, 1080 }), "SFML works!");
     sf::RectangleShape shape(sf::Vector2f {1920 , 1080});
@@ -33,7 +33,7 @@ int main()
         // Draw
         window.clear();
         window.draw(shape);
-        player.Draw(window, { 100, 200 });
+        player.Draw(window);
         window.display();
 
         // Destroy
