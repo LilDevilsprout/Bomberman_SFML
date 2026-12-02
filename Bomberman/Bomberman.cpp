@@ -1,4 +1,5 @@
 #include <SFML/Graphics.hpp>
+#include "Player.h"
 
 int main()
 {
@@ -8,14 +9,20 @@ int main()
 
     while (window.isOpen())
     {
+        // Input
         while (const std::optional event = window.pollEvent())
         {
             if (event->is<sf::Event::Closed>())
                 window.close();
         }
 
+        // Update
+
+        // Draw
         window.clear();
         window.draw(shape);
         window.display();
+
+        // Destroy
     }
 }
