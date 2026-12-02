@@ -2,9 +2,9 @@
 
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode({ 200, 200 }), "SFML works!");
-    sf::CircleShape shape(100.f);
-    shape.setFillColor(sf::Color::Green);
+    sf::RenderWindow window(sf::VideoMode({ 1920, 1080 }), "SFML works!");
+    sf::RectangleShape shape(sf::Vector2f {1920 , 1080});
+    shape.setFillColor(sf::Color(100, 255, 100));
 
     while (window.isOpen())
     {
