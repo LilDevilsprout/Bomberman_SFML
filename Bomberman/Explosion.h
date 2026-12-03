@@ -2,5 +2,6 @@
 #include <iostream>
 class Explosion
 {
+    
 };
 
