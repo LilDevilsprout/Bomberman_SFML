@@ -8,6 +8,8 @@ class Wall
 		Wall();
 		Wall(sf::Vector2f position, sf::Vector2f size);
 		~Wall();
+
+		bool isDestructible;
 	private:
 		sf::Vector2f position;
 		sf::Vector2f size;
