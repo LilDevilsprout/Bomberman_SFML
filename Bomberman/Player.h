@@ -19,6 +19,7 @@ class Player
 		bool GetIsAlive();
 
 		sf::Vector2f movingDir;
+		float speed;
 	private:
 		sf::Vector2f position;
 		sf::Vector2f size;

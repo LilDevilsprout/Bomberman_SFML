@@ -1,13 +1,13 @@
 #include "Player.h"
 
 Player::Player()
-	:position({ 150.f , 150.f }), isAlive(true), canDropBomb(true), timer(0.f), timeUntilBomb(1.5f), size({100, 200})
+	:position({ 150.f , 150.f }), isAlive(true), canDropBomb(true), timer(0.f), timeUntilBomb(1.5f), size({100, 200}), speed(500)
 {
 	std::cout << "Player has been created" << std::endl;
 }
 
 Player::Player(sf::Vector2f position, sf::Vector2f size)
-	:position(position), isAlive(true), canDropBomb(true), timer(0.f), timeUntilBomb(1.5f), size(size)
+	:position(position), isAlive(true), canDropBomb(true), timer(0.f), timeUntilBomb(1.5f), size(size), speed(500)
 {
 	std::cout << "Player has been created at " << position.x << " , " << position.y << std::endl;
 }

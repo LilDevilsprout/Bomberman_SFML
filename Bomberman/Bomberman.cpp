@@ -1,6 +1,8 @@
 #include <SFML/Graphics.hpp>
 #include "Player.h"
 #include "Bomb.h"
+#include "Explosion.h"
+#include "Wall.h"
 
 #define WINDOW_HEIGHT 1080
 #define WINDOW_WIDTH 1920
@@ -37,8 +39,8 @@ namespace // define Update, Draw and Destroy in here it'll be cleaner
             player.movingDir.x /= magnitude;
             player.movingDir.y /= magnitude;
         }
-        player.movingDir.x *= 500;
-        player.movingDir.y *= 500;
+        player.movingDir.x *= player.speed;
+        player.movingDir.y *= player.speed;
 
         player.MovePlayer(player.movingDir, deltaTime);
         player.ClampPlayer({ WINDOW_WIDTH, WINDOW_HEIGHT });
@@ -66,7 +68,6 @@ int main()
 
         // Update
         Update(deltaTime);
-        std::cout << player.GetPosition().x << player.GetPosition().y << std::endl;
 
         // Draw
         window.clear();
