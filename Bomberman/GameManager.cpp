@@ -1,7 +1,7 @@
 #include "GameManager.h"
 #include <SFML/Graphics.hpp>
 
-GameManager::GameManager(float timer, Player player1, Player player2, Wall wall, float WINDOW_HEIGHT, float WINDOW_WIDTH) : timer(timer), player1(player1), player2(player2), wall(wall), WINDOW_HEIGHT(WINDOW_HEIGHT), WINDOW_WIDTH(WINDOW_WIDTH)
+GameManager::GameManager(float timer, Player player1, Player player2, std::vector<Wall> wallsList, float WINDOW_HEIGHT, float WINDOW_WIDTH) : timer(timer), player1(player1), player2(player2), wallsList(wallsList), WINDOW_HEIGHT(WINDOW_HEIGHT), WINDOW_WIDTH(WINDOW_WIDTH)
 {
     font.openFromFile("arial.ttf");
 
@@ -32,7 +32,10 @@ void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
     window.draw(player1ScoreText);
     window.draw(player2ScoreText);
 
-    wall.Draw(window);
+    for (Wall wall : wallsList)
+    {
+        wall.Draw(window);
+    }
 
     player1.Draw(window);
     player2.Draw(window);

@@ -9,7 +9,7 @@
 class GameManager
 {
 	public:
-		GameManager(float timer, Player player1, Player player2, Wall wall, float WINDOW_HEIGHT, float WINDOW_WIDTH );
+		GameManager(float timer, Player player1, Player player2, std::vector<Wall> wallsList, float WINDOW_HEIGHT, float WINDOW_WIDTH );
 		void Draw(sf::RenderWindow& window, sf::RectangleShape& shape);
 		void Update(float deltaTime);
 	private:
