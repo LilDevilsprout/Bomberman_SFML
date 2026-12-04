@@ -15,8 +15,16 @@ int main()
     Player player1{ sf::Vector2f{ 500, 500 } , sf::Vector2f{ 100, 200 } };
     Player player2{ sf::Vector2f{ 600, 500 } , sf::Vector2f{ 100, 200 } };
 
-    Wall wallSquare{ sf::Vector2f{ 300, 300 } , sf::Vector2f{ 300, 300 } };
-    std::vector<Wall> wallsList{ wallSquare };
+    std::unique_ptr<Wall> wallSquare1 = std::make_unique<Wall>(sf::Vector2f{ 450, 450 }, sf::Vector2f{ 250, 250 });
+    std::unique_ptr<Wall> wallSquare2 = std::make_unique<Wall>(sf::Vector2f{ 450, 700 }, sf::Vector2f{ 250, 250 });
+    std::unique_ptr<Wall> wallSquare3 = std::make_unique<Wall>(sf::Vector2f{ 450, 950 } , sf::Vector2f{ 250, 250 });
+
+    std::unique_ptr<Wall> wallBorderUp = std::make_unique<Wall>(sf::Vector2f{ 1825, 200 } , sf::Vector2f{ 3500, 200 });
+    std::unique_ptr<Wall> wallBorderDown = std::make_unique<Wall>(sf::Vector2f{ 1825, 1050 } , sf::Vector2f{ 3500, 200 });
+    std::unique_ptr<Wall> wallBorderLeft = std::make_unique<Wall>(sf::Vector2f{ 175, 1000 } , sf::Vector2f{ 200, 1700 });
+    std::unique_ptr<Wall> wallBorderRight = std::make_unique<Wall>(sf::Vector2f{ 1825, 1000 } , sf::Vector2f{ 200, 1700 });
+
+    std::vector<std::unique_ptr<Wall>> wallsList { std::move(wallBorderUp), std::move(wallBorderDown), std::move(wallBorderLeft), std::move(wallBorderRight), std::move(wallSquare1), std::move(wallSquare2), std::move(wallSquare3) };
 
     GameManager gameManager(120.f, player1, player2, wallsList, WINDOW_HEIGHT, WINDOW_WIDTH);
 
