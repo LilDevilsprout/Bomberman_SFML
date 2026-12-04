@@ -20,12 +20,12 @@ class Player
 
 		sf::Vector2f movingDir;
 		float speed;
+		float timer;
+		float timeUntilBomb;
 	private:
 		sf::Vector2f position;
 		sf::Vector2f size;
 		bool isAlive;
 		bool canDropBomb;
-		float timer;
-		float timeUntilBomb;
 };
 
