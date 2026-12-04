@@ -16,3 +16,13 @@ Wall::~Wall()
 {
 	std::cout << "Wall has been destroyed" << std::endl;
 }
+
+void Wall::Draw(sf::RenderWindow& window)
+{
+	sf::RectangleShape shape;
+	shape.setSize(size / 2.f);
+	shape.setOrigin(size / 2.f);
+	shape.setPosition(position);
+	shape.setFillColor(sf::Color::Magenta);
+	window.draw(shape);
+}

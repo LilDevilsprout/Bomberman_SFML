@@ -1,6 +1,5 @@
 #include <SFML/Graphics.hpp>
 #include <vector>
-#include <windows.h>
 
 #include "Player.h"
 #include "Bomb.h"
@@ -20,25 +19,10 @@ namespace // define Update, Draw and Destroy in here it'll be cleaner
     Player player1{ sf::Vector2f { 500, 500} , sf::Vector2f { 100, 200 } };
     Player player2{ sf::Vector2f{ 600, 500 } , sf::Vector2f{ 100, 200 } };
 
-    std::vector<Wall> wallsList;
+    Wall wallBorder{ sf::Vector2f{ 200, 200 } , sf::Vector2f{ 300, 300 } };
+
+    std::vector<Wall> wallsList{};
     std::vector<Player> playersList{player1, player2};
-
-    std::string getAppPath()
-    {
-        char cExeFilePath[256];
-        GetModuleFileNameA(NULL, cExeFilePath, 256);
-        std::string exeFilePath = cExeFilePath;
-        int exeNamePos = exeFilePath.find_last_of("\\/");
-        std::string appPath = exeFilePath.substr(0, exeNamePos + 1);
-        return appPath;
-    }
-
-    std::string getAssetsPath()
-    {
-        std::string appPath = getAppPath();
-        std::string assetsPath = appPath + "Assets\\";
-        return assetsPath;
-    }
 
     void Update(float deltaTime)
     {
@@ -122,7 +106,7 @@ int main()
 
     sf::Clock clock;
     sf::Font font;
-    font.openFromFile(getAssetsPath() + "arial.ttf");
+    font.openFromFile("arial.ttf");
     sf::Text timerText(font);
     timerText.setPosition({ WINDOW_WIDTH / 2 - 25 ,5});
     timerText.setStyle(sf::Text::Bold);
@@ -162,9 +146,13 @@ int main()
         // Draw
         window.clear();
         window.draw(shape);
+
         window.draw(timerText);
         window.draw(player1ScoreText);
         window.draw(player2ScoreText);
+
+        wallBorder.Draw(window);
+
         player1.Draw(window);
         player2.Draw(window);
         window.display();
