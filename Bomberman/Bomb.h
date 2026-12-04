@@ -6,13 +6,16 @@ class Bomb
 {
 	public:
 		Bomb();
-		Bomb(sf::Vector2f position, sf::Vector2f size);
+		Bomb(sf::Vector2f position, sf::Vector2f size, float RadiusSize);
 		~Bomb();
+		void Draw(sf::RenderWindow& window);
 	private:
 		sf::Vector2f position;
 		sf::Vector2f size;
+		float radiusSize;
+		sf::Vector2f GetPosition();
 		float timer;
-		float timeUntilBomb;
+		float timeUntilExplode;
 		
 };
 

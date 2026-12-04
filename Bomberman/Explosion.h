@@ -10,6 +10,7 @@ class Explosion
 	private:
 		sf::Vector2f position;
 		sf::Vector2f size;
+		sf::Vector2f GetPosition();
 		float timer;
 		float timeUntilStopExplosion;
 };
