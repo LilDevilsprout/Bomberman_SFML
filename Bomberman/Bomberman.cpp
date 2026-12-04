@@ -1,6 +1,5 @@
 #include <SFML/Graphics.hpp>
 #include <vector>
-#include <windows.h>
 
 #include "Player.h"
 #include "Bomb.h"
@@ -20,25 +19,10 @@ namespace // define Update, Draw and Destroy in here it'll be cleaner
     Player player1{ sf::Vector2f { 500, 500} , sf::Vector2f { 100, 200 } };
     Player player2{ sf::Vector2f{ 600, 500 } , sf::Vector2f{ 100, 200 } };
 
-    std::vector<Wall> wallsList;
+    Wall wallBorder{ sf::Vector2f{ 200, 200 } , sf::Vector2f{ 300, 300 } };
+
+    std::vector<Wall> wallsList{};
     std::vector<Player> playersList{player1, player2};
-
-    std::string getAppPath()
-    {
-        char cExeFilePath[256];
-        GetModuleFileNameA(NULL, cExeFilePath, 256);
-        std::string exeFilePath = cExeFilePath;
-        int exeNamePos = exeFilePath.find_last_of("\\/");
-        std::string appPath = exeFilePath.substr(0, exeNamePos + 1);
-        return appPath;
-    }
-
-    std::string getAssetsPath()
-    {
-        std::string appPath = getAppPath();
-        std::string assetsPath = appPath + "Assets\\";
-        return assetsPath;
-    }
 
     void Update(float deltaTime)
     {
@@ -122,12 +106,24 @@ int main()
 
     sf::Clock clock;
     sf::Font font;
-    font.openFromFile(getAssetsPath() + "arial.ttf");
-    sf::Text text(font);
-    text.setPosition({ WINDOW_WIDTH / 2 ,5});
-    text.setStyle(sf::Text::Bold);
-    text.setCharacterSize(50);
-    text.setFillColor(sf::Color::Black);
+    font.openFromFile("arial.ttf");
+    sf::Text timerText(font);
+    timerText.setPosition({ WINDOW_WIDTH / 2 - 25 ,5});
+    timerText.setStyle(sf::Text::Bold);
+    timerText.setCharacterSize(50);
+    timerText.setFillColor(sf::Color::Black);
+
+    sf::Text player1ScoreText(font);
+    player1ScoreText.setPosition({ WINDOW_WIDTH / 6 ,5 });
+    player1ScoreText.setStyle(sf::Text::Bold);
+    player1ScoreText.setCharacterSize(50);
+    player1ScoreText.setFillColor(sf::Color::Black);
+
+    sf::Text player2ScoreText(font);
+    player2ScoreText.setPosition({ WINDOW_WIDTH / 6 * 4.25 ,5 });
+    player2ScoreText.setStyle(sf::Text::Bold);
+    player2ScoreText.setCharacterSize(50);
+    player2ScoreText.setFillColor(sf::Color::Black);
 
     while (window.isOpen())
     {
@@ -142,13 +138,21 @@ int main()
 
         // Update
         Update(deltaTime);
-        text.setString(std::to_string(int(timer)));
+        timerText.setString(std::to_string(int(timer)));
+        player1ScoreText.setString("Player 1 : 0" /* + std::to_string(int(player1.score))*/);
+        player2ScoreText.setString("Player 2 : 0" /* + std::to_string(int(player2.score))*/);
 
 
         // Draw
         window.clear();
         window.draw(shape);
-        window.draw(text);
+
+        window.draw(timerText);
+        window.draw(player1ScoreText);
+        window.draw(player2ScoreText);
+
+        wallBorder.Draw(window);
+
         player1.Draw(window);
         player2.Draw(window);
         window.display();
