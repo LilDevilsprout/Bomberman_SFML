@@ -1,0 +1,28 @@
+#pragma once
+#include <SFML/Graphics.hpp>
+#include <vector>
+#include "Player.h"
+#include "Bomb.h"
+#include "Explosion.h"
+#include "Wall.h"
+
+class GameManager
+{
+	public:
+		GameManager(float timer, Player player1, Player player2, Wall wall, float WINDOW_HEIGHT, float WINDOW_WIDTH );
+		void Draw(sf::RenderWindow& window, sf::RectangleShape& shape);
+		void Update(float deltaTime);
+	private:
+		float timer;
+		std::vector<Wall> wallsList;
+		std::vector<Player> playersList;
+		sf::Font font;
+		sf::Text timerText = sf::Text (font, "");
+		sf::Text player1ScoreText = sf::Text(font, "");
+		sf::Text player2ScoreText = sf::Text(font, "");
+		Player player1;
+		Player player2;
+		Wall wall;
+		float WINDOW_HEIGHT;
+		float WINDOW_WIDTH;
+};
