@@ -15,9 +15,10 @@ int main()
     Player player1{ sf::Vector2f{ 500, 500 } , sf::Vector2f{ 100, 200 } };
     Player player2{ sf::Vector2f{ 600, 500 } , sf::Vector2f{ 100, 200 } };
 
-    Wall wallBorder{ sf::Vector2f{ 200, 200 } , sf::Vector2f{ 300, 300 } };
+    Wall wallSquare{ sf::Vector2f{ 300, 300 } , sf::Vector2f{ 300, 300 } };
+    std::vector<Wall> wallsList{ wallSquare };
 
-    GameManager gameManager(120.f, player1, player2, wallBorder, WINDOW_HEIGHT, WINDOW_WIDTH);
+    GameManager gameManager(120.f, player1, player2, wallsList, WINDOW_HEIGHT, WINDOW_WIDTH);
 
     sf::RenderWindow window(sf::VideoMode({ WINDOW_WIDTH, WINDOW_HEIGHT }), "BomberGuys!");
     sf::RectangleShape shape(sf::Vector2f { WINDOW_WIDTH, WINDOW_HEIGHT });
