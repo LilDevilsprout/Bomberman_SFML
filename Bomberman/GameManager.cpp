@@ -1,7 +1,9 @@
 #include "GameManager.h"
 #include <SFML/Graphics.hpp>
 
-GameManager::GameManager(float timer, Player player1, Player player2, std::vector<std::unique_ptr<Wall>> wallsList, float WINDOW_HEIGHT, float WINDOW_WIDTH) : timer(timer), player1(player1), player2(player2), wallsList(wallsList), WINDOW_HEIGHT(WINDOW_HEIGHT), WINDOW_WIDTH(WINDOW_WIDTH)
+
+GameManager::GameManager(float timer, Player player1, Player player2, std::vector<std::unique_ptr<Wall>> wallsList, std::vector<Bomb> bombsList, float WINDOW_HEIGHT, float WINDOW_WIDTH) : timer(timer), player1(player1), player2(player2), wallsList(wallsList), bombsList(bombsList), WINDOW_HEIGHT(WINDOW_HEIGHT), WINDOW_WIDTH(WINDOW_WIDTH)
+
 {
     font.openFromFile("arial.ttf");
 
@@ -37,6 +39,11 @@ void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
         wall.Draw(window);
     }
 
+    for (Bomb bomb : bombsList)
+    {
+        bomb.Draw(window);
+    }
+
     player1.Draw(window);
     player2.Draw(window);
     window.display();
@@ -45,6 +52,7 @@ void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
 void GameManager::Update(float deltaTime)
 {
     timer -= deltaTime;
+    player1.timer += deltaTime;
 
     player1.movingDir = sf::Vector2f{ 0 , 0 };
 
@@ -64,6 +72,12 @@ void GameManager::Update(float deltaTime)
     else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
     {
         player1.movingDir.x = 1.f;
+    }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::E) && (player1.timer > player1.timeUntilBomb))
+    {
+        Bomb bomb{player1.GetPosition() , sf::Vector2f{20, 20 }, {20.f }};
+        bombsList.push_back(bomb);
+        player1.timer = 0.f;
     }
 
     if (player1.movingDir.x != 0 && player1.movingDir.y != 0)
@@ -115,4 +129,16 @@ void GameManager::Update(float deltaTime)
     timerText.setString(std::to_string(int(timer)));
     player1ScoreText.setString("Player 1 : 0" /* + std::to_string(int(player1.score))*/);
     player2ScoreText.setString("Player 2 : 0" /* + std::to_string(int(player2.score))*/);
+
+    //Bomb Manager : 
+
+    for (Bomb bomb : bombsList)
+    {
+       bomb.timer += deltaTime;
+    }
+
+    for (Bomb bomb : bombsList)
+    {
+    //    std::cout << player1.timer << std::endl; 
+    }
 }
