@@ -1,6 +1,7 @@
 #pragma once
 #include <iostream>
 #include <vector>
+#include <SFML/Graphics.hpp>
 class Bomb
 {
 	public:
@@ -13,6 +14,5 @@ class Bomb
 		float timer;
 		float timeUntilBomb;
 		
-
 };
 
