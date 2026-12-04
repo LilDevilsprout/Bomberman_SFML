@@ -1,0 +1,115 @@
+#include "GameManager.h"
+#include <SFML/Graphics.hpp>
+
+GameManager::GameManager(float timer, Player player1, Player player2, Wall wall, float WINDOW_HEIGHT, float WINDOW_WIDTH) : timer(timer), player1(player1), player2(player2), wall(wall), WINDOW_HEIGHT(WINDOW_HEIGHT), WINDOW_WIDTH(WINDOW_WIDTH)
+{
+    font.openFromFile("arial.ttf");
+
+    timerText.setPosition({ (WINDOW_WIDTH / 2) - 25 ,5 });
+    timerText.setStyle(sf::Text::Bold);
+    timerText.setCharacterSize(50);
+    timerText.setFillColor(sf::Color::Black);
+
+    player1ScoreText.setPosition({ WINDOW_WIDTH / 6 ,5 });
+    player1ScoreText.setStyle(sf::Text::Bold);
+    player1ScoreText.setCharacterSize(50);
+    player1ScoreText.setFillColor(sf::Color::Black);
+    
+    player2ScoreText.setPosition({ ((WINDOW_WIDTH / 6) * 4.25f) ,5 });
+    player2ScoreText.setStyle(sf::Text::Bold);
+    player2ScoreText.setCharacterSize(50);
+    player2ScoreText.setFillColor(sf::Color::Black);
+}
+
+void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
+{
+    shape.setFillColor({ 208, 247, 255, 255 });
+    window.clear();
+
+    window.draw(shape);
+
+    window.draw(timerText);
+    window.draw(player1ScoreText);
+    window.draw(player2ScoreText);
+
+    wall.Draw(window);
+
+    player1.Draw(window);
+    player2.Draw(window);
+    window.display();
+}
+
+void GameManager::Update(float deltaTime)
+{
+    timer -= deltaTime;
+
+    player1.movingDir = sf::Vector2f{ 0 , 0 };
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Z) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
+    {
+        player1.movingDir.y = -1.f;
+    }
+    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
+    {
+        player1.movingDir.y = 1.f;
+    }
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Q) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
+    {
+        player1.movingDir.x = -1.f;
+    }
+    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
+    {
+        player1.movingDir.x = 1.f;
+    }
+
+    if (player1.movingDir.x != 0 && player1.movingDir.y != 0)
+    {
+        float magnitude = std::sqrt(player1.movingDir.x * player1.movingDir.x + player1.movingDir.y * player1.movingDir.y);
+        player1.movingDir.x /= magnitude;
+        player1.movingDir.y /= magnitude;
+    }
+    player1.movingDir.x *= player1.speed;
+    player1.movingDir.y *= player1.speed;
+
+    player1.MovePlayer(player1.movingDir, deltaTime);
+    player1.ClampPlayer({ WINDOW_WIDTH, WINDOW_HEIGHT });
+
+    /////////////////////////////////////////////////////////////
+
+    player2.movingDir = sf::Vector2f{ 0 , 0 };
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::O))
+    {
+        player2.movingDir.y = -1.f;
+    }
+    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::L))
+    {
+        player2.movingDir.y = 1.f;
+    }
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::K))
+    {
+        player2.movingDir.x = -1.f;
+    }
+    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::M))
+    {
+        player2.movingDir.x = 1.f;
+    }
+
+    if (player2.movingDir.x != 0 && player2.movingDir.y != 0)
+    {
+        float magnitude = std::sqrt(player2.movingDir.x * player2.movingDir.x + player2.movingDir.y * player2.movingDir.y);
+        player2.movingDir.x /= magnitude;
+        player2.movingDir.y /= magnitude;
+    }
+    player2.movingDir.x *= player2.speed;
+    player2.movingDir.y *= player2.speed;
+
+    player2.MovePlayer(player2.movingDir, deltaTime);
+    player2.ClampPlayer({ WINDOW_WIDTH, WINDOW_HEIGHT });
+
+    timerText.setString(std::to_string(int(timer)));
+    player1ScoreText.setString("Player 1 : 0" /* + std::to_string(int(player1.score))*/);
+    player2ScoreText.setString("Player 2 : 0" /* + std::to_string(int(player2.score))*/);
+}

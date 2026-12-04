@@ -5,125 +5,24 @@
 #include "Bomb.h"
 #include "Explosion.h"
 #include "Wall.h"
+#include "GameManager.h"
 
 #define WINDOW_HEIGHT 1080
 #define WINDOW_WIDTH 1920
 
-namespace // define Update, Draw and Destroy in here it'll be cleaner
+int main()
 {
-    /*
-    Walls list
-    Players list*/
-    float timer = 120.f;
-
-    Player player1{ sf::Vector2f { 500, 500} , sf::Vector2f { 100, 200 } };
+    Player player1{ sf::Vector2f{ 500, 500 } , sf::Vector2f{ 100, 200 } };
     Player player2{ sf::Vector2f{ 600, 500 } , sf::Vector2f{ 100, 200 } };
 
     Wall wallBorder{ sf::Vector2f{ 200, 200 } , sf::Vector2f{ 300, 300 } };
 
-    std::vector<Wall> wallsList{};
-    std::vector<Player> playersList{player1, player2};
-
-    void Update(float deltaTime)
-    {
-        timer -= deltaTime;
-
-        player1.movingDir = sf::Vector2f{ 0 , 0 };
-
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Z) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
-        {
-            player1.movingDir.y = -1.f;
-        }
-        else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
-        {
-            player1.movingDir.y = 1.f;
-        }
-
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Q) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
-        {
-            player1.movingDir.x = -1.f;
-        }
-        else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
-        {
-            player1.movingDir.x = 1.f;
-        }
-
-        if (player1.movingDir.x != 0 && player1.movingDir.y != 0)
-        {
-            float magnitude = std::sqrt(player1.movingDir.x * player1.movingDir.x + player1.movingDir.y * player1.movingDir.y);
-            player1.movingDir.x /= magnitude;
-            player1.movingDir.y /= magnitude;
-        }
-        player1.movingDir.x *= player1.speed;
-        player1.movingDir.y *= player1.speed;
-
-        player1.MovePlayer(player1.movingDir, deltaTime);
-        player1.ClampPlayer({ WINDOW_WIDTH, WINDOW_HEIGHT });
-        
-        /////////////////////////////////////////////////////////////
-
-        player2.movingDir = sf::Vector2f{ 0 , 0 };
-
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::O))
-        {
-            player2.movingDir.y = -1.f;
-        }
-        else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::L))
-        {
-            player2.movingDir.y = 1.f;
-        }
-
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::K))
-        {
-            player2.movingDir.x = -1.f;
-        }
-        else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::M))
-        {
-            player2.movingDir.x = 1.f;
-        }
-
-        if (player2.movingDir.x != 0 && player2.movingDir.y != 0)
-        {
-            float magnitude = std::sqrt(player2.movingDir.x * player2.movingDir.x + player2.movingDir.y * player2.movingDir.y);
-            player2.movingDir.x /= magnitude;
-            player2.movingDir.y /= magnitude;
-        }
-        player2.movingDir.x *= player2.speed;
-        player2.movingDir.y *= player2.speed;
-
-        player2.MovePlayer(player2.movingDir, deltaTime);
-        player2.ClampPlayer({ WINDOW_WIDTH, WINDOW_HEIGHT });
-        
-    }
-}
-
-int main()
-{
+    GameManager gameManager(120.f, player1, player2, wallBorder, WINDOW_HEIGHT, WINDOW_WIDTH);
 
     sf::RenderWindow window(sf::VideoMode({ WINDOW_WIDTH, WINDOW_HEIGHT }), "BomberGuys!");
     sf::RectangleShape shape(sf::Vector2f { WINDOW_WIDTH, WINDOW_HEIGHT });
-    shape.setFillColor(sf::Color(100, 255, 100));
 
     sf::Clock clock;
-    sf::Font font;
-    font.openFromFile("arial.ttf");
-    sf::Text timerText(font);
-    timerText.setPosition({ WINDOW_WIDTH / 2 - 25 ,5});
-    timerText.setStyle(sf::Text::Bold);
-    timerText.setCharacterSize(50);
-    timerText.setFillColor(sf::Color::Black);
-
-    sf::Text player1ScoreText(font);
-    player1ScoreText.setPosition({ WINDOW_WIDTH / 6 ,5 });
-    player1ScoreText.setStyle(sf::Text::Bold);
-    player1ScoreText.setCharacterSize(50);
-    player1ScoreText.setFillColor(sf::Color::Black);
-
-    sf::Text player2ScoreText(font);
-    player2ScoreText.setPosition({ WINDOW_WIDTH / 6 * 4.25 ,5 });
-    player2ScoreText.setStyle(sf::Text::Bold);
-    player2ScoreText.setCharacterSize(50);
-    player2ScoreText.setFillColor(sf::Color::Black);
 
     while (window.isOpen())
     {
@@ -137,25 +36,11 @@ int main()
         }
 
         // Update
-        Update(deltaTime);
-        timerText.setString(std::to_string(int(timer)));
-        player1ScoreText.setString("Player 1 : 0" /* + std::to_string(int(player1.score))*/);
-        player2ScoreText.setString("Player 2 : 0" /* + std::to_string(int(player2.score))*/);
-
+        gameManager.Update(deltaTime);
 
         // Draw
         window.clear();
-        window.draw(shape);
-
-        window.draw(timerText);
-        window.draw(player1ScoreText);
-        window.draw(player2ScoreText);
-
-        wallBorder.Draw(window);
-
-        player1.Draw(window);
-        player2.Draw(window);
-        window.display();
+        gameManager.Draw(window, shape);
 
         // Destroy
     }

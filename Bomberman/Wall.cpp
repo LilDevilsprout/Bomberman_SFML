@@ -23,6 +23,6 @@ void Wall::Draw(sf::RenderWindow& window)
 	shape.setSize(size / 2.f);
 	shape.setOrigin(size / 2.f);
 	shape.setPosition(position);
-	shape.setFillColor(sf::Color::Magenta);
+	shape.setFillColor({ 165, 165, 165 , 255});
 	window.draw(shape);
 }
