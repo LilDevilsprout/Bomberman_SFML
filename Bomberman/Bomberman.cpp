@@ -1,15 +1,24 @@
+#pragma once
 #include <SFML/Graphics.hpp>
 #include "Player.h"
 #include "Bomb.h"
 #include "Explosion.h"
 #include "Wall.h"
+#include "Collision.h"
 
 #define WINDOW_HEIGHT 1080
 #define WINDOW_WIDTH 1920
 
 namespace // define Update, Draw and Destroy in here it'll be cleaner
 {
-    Player player{ sf::Vector2f { 500, 500} , sf::Vector2f { 100, 200 } };
+    Collision check;
+
+    Player player{ sf::Vector2f { 500, 500} , 50 };
+
+    Wall wall1{ sf::Vector2f { 350, 800} , sf::Vector2f { 120, 120 } };
+    std::vector<Wall> walls { wall1 };
+
+    sf::CircleShape debugCercle;
 
     void Update(float deltaTime)
     {
@@ -42,7 +51,18 @@ namespace // define Update, Draw and Destroy in here it'll be cleaner
         player.movingDir.x *= player.speed;
         player.movingDir.y *= player.speed;
 
-        player.MovePlayer(player.movingDir, deltaTime);
+        
+        debugCercle.setRadius(20);
+        debugCercle.setOrigin({ 20, 20 });
+
+        // Collision::CollisionSide side = check.checkCircleRectCollision(player.Draw(), wall1.Draw(), &debugCercle);
+        // float strength = check.sdRoundBox(player.GetPosition() - wall1.position, wall1.size, player.Draw().getRadius());
+        // player.CheckCollision(side, strength);
+        //std::cout << strength << std::endl;
+        player.DoCollision(walls);
+
+        //player.SimulateMove(player.movingDir, deltaTime, walls);
+        player.MovePlayer(player.movingDir, deltaTime, walls);
         player.ClampPlayer({ WINDOW_WIDTH, WINDOW_HEIGHT });
     }
 }
@@ -69,10 +89,21 @@ int main()
         // Update
         Update(deltaTime);
 
+        // Test
+        //std::cout << player.movingDir.x << " , " << player.movingDir.y << std::endl;
+        // sf::RectangleShape wallShape = wall1.Draw(window);
+        // sf::CircleShape playerShape = player.Draw(window);
+        // std::cout << wallShape.getPosition().x << " , " << wallShape.getPosition().y << "----------" << playerShape.getPosition().x << " , " << playerShape.getPosition().y << std::endl;
+        
         // Draw
         window.clear();
         window.draw(shape);
-        player.Draw(window);
+        player.Draw(&window);
+        window.draw(debugCercle);
+        for (Wall &wall : walls)
+        {
+            wall.Draw(&window);
+        }
         window.display();
 
         // Destroy
