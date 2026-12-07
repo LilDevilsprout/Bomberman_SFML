@@ -58,13 +58,13 @@ void Player::ClampPlayer(sf::Vector2f max)
 	}
 }
 
-void Player::DoCollision(std::vector<Wall>& walls)
+void Player::DoCollision(std::vector<std::unique_ptr<Wall>>& walls)
 {
-	for (Wall& wall : walls)
+	for (std::unique_ptr<Wall>& wall : walls)
 	{
 		Collision::sdRoundBox;
-		Collision::CollisionSide side = Collision::checkCircleRectCollision(Draw(), wall.Draw());
-		float strength = Collision::sdRoundBox(position - wall.position, wall.size, Draw().getRadius());
+		Collision::CollisionSide side = Collision::checkCircleRectCollision(Draw(), wall->Draw());
+		float strength = Collision::sdRoundBox(position - wall->position, wall->size, Draw().getRadius());
 		CheckCollision(side, strength);
 	}
 }
