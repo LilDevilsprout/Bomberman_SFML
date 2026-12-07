@@ -103,6 +103,7 @@ void GameManager::Update(float deltaTime)
     player1.movingDir.x *= player1.speed;
     player1.movingDir.y *= player1.speed;
 
+    player1.DoCollision(wallsList);
     player1.MovePlayer(player1.movingDir, deltaTime);
     player1.ClampPlayer({ WINDOW_WIDTH, WINDOW_HEIGHT });
 
@@ -143,6 +144,7 @@ void GameManager::Update(float deltaTime)
     player2.movingDir.x *= player2.speed;
     player2.movingDir.y *= player2.speed;
 
+    player2.DoCollision(wallsList);
     player2.MovePlayer(player2.movingDir, deltaTime);
     player2.ClampPlayer({ WINDOW_WIDTH, WINDOW_HEIGHT });
 
