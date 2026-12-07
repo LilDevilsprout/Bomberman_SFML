@@ -28,11 +28,33 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
         this->wallsList.push_back(std::move(wall));
     }
 
-    titleText.setString("Bomber Man !");
+    titleText.setString("Bomber Guys !");
     titleText.setPosition({ (WINDOW_WIDTH / 2) - 150 ,20 });
     titleText.setStyle(sf::Text::Bold);
     titleText.setCharacterSize(50);
     titleText.setFillColor(sf::Color::Black);
+
+    playText.setString("Play");
+    playText.setPosition({ (WINDOW_WIDTH / 2) - 60, (WINDOW_HEIGHT / 2) - 30});
+    playText.setStyle(sf::Text::Bold);
+    playText.setCharacterSize(50);
+    playText.setFillColor(sf::Color::Black);
+
+    playButton.setSize(sf::Vector2f{ 450, 150 });
+    playButton.setOrigin({ (playButton.getSize().x / 2), (playButton.getSize().y / 2) });
+    playButton.setPosition({ (WINDOW_WIDTH / 2), (WINDOW_HEIGHT / 2) });
+    playButton.setFillColor(sf::Color::Green);
+
+    quitText.setString("Quit");
+    quitText.setPosition({ (WINDOW_WIDTH / 2) - 60, (WINDOW_HEIGHT / 2) + (playButton.getSize().y * 2) - 30 });
+    quitText.setStyle(sf::Text::Bold);
+    quitText.setCharacterSize(50);
+    quitText.setFillColor(sf::Color::Black);
+
+    quitButton.setSize(sf::Vector2f{ 450, 150 });
+    quitButton.setOrigin({ (quitButton.getSize().x / 2), (quitButton.getSize().y / 2) });
+    quitButton.setPosition({ (WINDOW_WIDTH / 2), (WINDOW_HEIGHT / 2) + (playButton.getSize().y * 2) });
+    quitButton.setFillColor(sf::Color::Red);
 }
 
 void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
@@ -152,31 +174,34 @@ void GameManager::Update(float deltaTime)
     }
 }
 
-void GameManager::Menu(float timer)
+void GameManager::Menu(float timer, sf::RenderWindow& window)
 {
     this->timer = timer;
     // player1.score = 0.f;
     // player2.score = 0.f;
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space))
+    sf::Vector2f mousePos = sf::Vector2f(sf::Mouse::getPosition(window));
+
+    if (playButton.getGlobalBounds().contains(mousePos))
     {
-        isPlaying = true;
+        if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
+        {
+            isPlaying = true;
+        }
     }
 }
 
-void GameManager::DrawMenu(sf::RenderWindow& window, sf::RectangleShape& shape, sf::RectangleShape& playButton, sf::RectangleShape& quitButton)
+void GameManager::DrawMenu(sf::RenderWindow& window, sf::RectangleShape& shape)
 {
     window.clear();
 
     shape.setFillColor({ 208, 247, 255, 255 });
     window.draw(shape);
 
-    playButton.setPosition({ 960, 540 });
-    playButton.setFillColor(sf::Color::Green);
     window.draw(playButton);
-    quitButton.setPosition({ 960, 740 });
-    quitButton.setFillColor(sf::Color::Red);
     window.draw(quitButton);
+    window.draw(playText);
+    window.draw(quitText);
 
     window.draw(titleText);
 

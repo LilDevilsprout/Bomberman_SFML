@@ -88,11 +88,6 @@ int main()
 
     GameManager gameManager(120.f, player1, player2, wallsList, WINDOW_HEIGHT, WINDOW_WIDTH);
 
-    sf::RectangleShape playButton(sf::Vector2f{ 300, 150 });
-    playButton.setOrigin({ (playButton.getSize().x / 2), (playButton.getSize().x / 2) });
-    sf::RectangleShape quitButton(sf::Vector2f{ 300, 150 });
-    quitButton.setOrigin({ (quitButton.getSize().x / 2), (quitButton.getSize().x / 2) });
-
     sf::RenderWindow window(sf::VideoMode({ WINDOW_WIDTH, WINDOW_HEIGHT }), "BomberGuys!");
     sf::RectangleShape shape(sf::Vector2f { WINDOW_WIDTH, WINDOW_HEIGHT });
 
@@ -129,11 +124,11 @@ int main()
         else // Is in the menu
         {
             // Update
-            gameManager.Menu(120.f);
+            gameManager.Menu(120.f, window);
 
             // Draw
             window.clear();
-            gameManager.DrawMenu(window, shape, playButton, quitButton);
+            gameManager.DrawMenu(window, shape);
         }
         
         // Destroy
