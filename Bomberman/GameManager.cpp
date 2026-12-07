@@ -2,7 +2,8 @@
 #include <SFML/Graphics.hpp>
 
 
-GameManager::GameManager(float timer, Player player1, Player player2, std::vector<std::unique_ptr<Wall>> wallsList, std::vector<Bomb> bombsList, float WINDOW_HEIGHT, float WINDOW_WIDTH) : timer(timer), player1(player1), player2(player2), wallsList(wallsList), bombsList(bombsList), WINDOW_HEIGHT(WINDOW_HEIGHT), WINDOW_WIDTH(WINDOW_WIDTH)
+GameManager::GameManager(float timer, Player player1, Player player2, std::vector<std::unique_ptr<Wall>> &wallsList, float WINDOW_HEIGHT, float WINDOW_WIDTH) 
+    : timer(timer), player1(player1), player2(player2), WINDOW_HEIGHT(WINDOW_HEIGHT), WINDOW_WIDTH(WINDOW_WIDTH)
 
 {
     font.openFromFile("arial.ttf");
@@ -21,6 +22,11 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
     player2ScoreText.setStyle(sf::Text::Bold);
     player2ScoreText.setCharacterSize(50);
     player2ScoreText.setFillColor(sf::Color::Black);
+
+    for (std::unique_ptr<Wall>& wall: wallsList)
+    {
+        this->wallsList.push_back(std::move(wall));
+    }
 }
 
 void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
@@ -34,14 +40,14 @@ void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
     window.draw(player1ScoreText);
     window.draw(player2ScoreText);
 
-    for (Wall wall : wallsList)
+    for (std::unique_ptr<Wall>& wall : wallsList)
     {
-        wall.Draw(window);
+        wall->Draw(window);
     }
 
-    for (Bomb bomb : bombsList)
+    for (std::unique_ptr<Bomb>& bomb : bombsList)
     {
-        bomb.Draw(window);
+        bomb->Draw(window);
     }
 
     player1.Draw(window);
@@ -75,8 +81,8 @@ void GameManager::Update(float deltaTime)
     }
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::E) && (player1.timer > player1.timeUntilBomb))
     {
-        Bomb bomb{player1.GetPosition() , sf::Vector2f{20, 20 }, {20.f }};
-        bombsList.push_back(bomb);
+        std::unique_ptr<Bomb> bomb = std::make_unique<Bomb>(player1.GetPosition() , sf::Vector2f{ 20, 20 }, 20.f);
+        bombsList.push_back(std::move(bomb));
         player1.timer = 0.f;
     }
 
@@ -132,13 +138,8 @@ void GameManager::Update(float deltaTime)
 
     //Bomb Manager : 
 
-    for (Bomb bomb : bombsList)
+    for (std::unique_ptr<Bomb> &bomb : bombsList)
     {
-       bomb.timer += deltaTime;
-    }
-
-    for (Bomb bomb : bombsList)
-    {
-    //    std::cout << player1.timer << std::endl; 
+       bomb->timer += deltaTime;
     }
 }

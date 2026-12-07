@@ -5,7 +5,7 @@
 class Wall
 {
 	public:
-		Wall();
+		//Wall();
 		Wall(sf::Vector2f position, sf::Vector2f size);
 		~Wall();
 

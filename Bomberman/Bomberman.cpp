@@ -18,13 +18,21 @@ int main()
     std::unique_ptr<Wall> wallSquare1 = std::make_unique<Wall>(sf::Vector2f{ 450, 450 }, sf::Vector2f{ 250, 250 });
     std::unique_ptr<Wall> wallSquare2 = std::make_unique<Wall>(sf::Vector2f{ 450, 700 }, sf::Vector2f{ 250, 250 });
     std::unique_ptr<Wall> wallSquare3 = std::make_unique<Wall>(sf::Vector2f{ 450, 950 } , sf::Vector2f{ 250, 250 });
-
+    
     std::unique_ptr<Wall> wallBorderUp = std::make_unique<Wall>(sf::Vector2f{ 1825, 200 } , sf::Vector2f{ 3500, 200 });
     std::unique_ptr<Wall> wallBorderDown = std::make_unique<Wall>(sf::Vector2f{ 1825, 1050 } , sf::Vector2f{ 3500, 200 });
     std::unique_ptr<Wall> wallBorderLeft = std::make_unique<Wall>(sf::Vector2f{ 175, 1000 } , sf::Vector2f{ 200, 1700 });
     std::unique_ptr<Wall> wallBorderRight = std::make_unique<Wall>(sf::Vector2f{ 1825, 1000 } , sf::Vector2f{ 200, 1700 });
 
-    std::vector<std::unique_ptr<Wall>> wallsList { std::move(wallBorderUp), std::move(wallBorderDown), std::move(wallBorderLeft), std::move(wallBorderRight), std::move(wallSquare1), std::move(wallSquare2), std::move(wallSquare3) };
+    std::vector<std::unique_ptr<Wall>> wallsList;
+
+    wallsList.push_back(std::move(wallBorderUp));
+    wallsList.push_back(std::move(wallBorderDown));
+    wallsList.push_back(std::move(wallBorderLeft));
+    wallsList.push_back(std::move(wallBorderRight));
+    wallsList.push_back(std::move(wallSquare1));
+    wallsList.push_back(std::move(wallSquare2));
+    wallsList.push_back(std::move(wallSquare3));    
 
     GameManager gameManager(120.f, player1, player2, wallsList, WINDOW_HEIGHT, WINDOW_WIDTH);
 
