@@ -2,8 +2,8 @@
 #include <SFML/Graphics.hpp>
 
 
-GameManager::GameManager(float timer, Player player1, Player player2, std::vector<std::unique_ptr<Wall>> &wallsList, float WINDOW_HEIGHT, float WINDOW_WIDTH) 
-    : timer(timer), player1(player1), player2(player2), WINDOW_HEIGHT(WINDOW_HEIGHT), WINDOW_WIDTH(WINDOW_WIDTH)
+GameManager::GameManager(float timer, Player player1, Player player2, std::vector<std::unique_ptr<Wall>>& wallsList, float WINDOW_HEIGHT, float WINDOW_WIDTH)
+    : timer(timer), player1(player1), player2(player2), WINDOW_HEIGHT(WINDOW_HEIGHT), WINDOW_WIDTH(WINDOW_WIDTH), isPlaying(false)
 
 {
     font.openFromFile("arial.ttf");
@@ -17,16 +17,22 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
     player1ScoreText.setStyle(sf::Text::Bold);
     player1ScoreText.setCharacterSize(50);
     player1ScoreText.setFillColor(sf::Color::Black);
-    
+
     player2ScoreText.setPosition({ ((WINDOW_WIDTH / 6) * 4.25f) ,5 });
     player2ScoreText.setStyle(sf::Text::Bold);
     player2ScoreText.setCharacterSize(50);
     player2ScoreText.setFillColor(sf::Color::Black);
 
-    for (std::unique_ptr<Wall>& wall: wallsList)
+    for (std::unique_ptr<Wall>& wall : wallsList)
     {
         this->wallsList.push_back(std::move(wall));
     }
+
+    titleText.setString("Bomber Man !");
+    titleText.setPosition({ (WINDOW_WIDTH / 2) - 150 ,20 });
+    titleText.setStyle(sf::Text::Bold);
+    titleText.setCharacterSize(50);
+    titleText.setFillColor(sf::Color::Black);
 }
 
 void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
@@ -144,4 +150,35 @@ void GameManager::Update(float deltaTime)
     {
        bomb->timer += deltaTime;
     }
+}
+
+void GameManager::Menu(float timer)
+{
+    this->timer = timer;
+    // player1.score = 0.f;
+    // player2.score = 0.f;
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space))
+    {
+        isPlaying = true;
+    }
+}
+
+void GameManager::DrawMenu(sf::RenderWindow& window, sf::RectangleShape& shape, sf::RectangleShape& playButton, sf::RectangleShape& quitButton)
+{
+    window.clear();
+
+    shape.setFillColor({ 208, 247, 255, 255 });
+    window.draw(shape);
+
+    playButton.setPosition({ 960, 540 });
+    playButton.setFillColor(sf::Color::Green);
+    window.draw(playButton);
+    quitButton.setPosition({ 960, 740 });
+    quitButton.setFillColor(sf::Color::Red);
+    window.draw(quitButton);
+
+    window.draw(titleText);
+
+    window.display();
 }

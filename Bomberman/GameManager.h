@@ -12,6 +12,9 @@ class GameManager
 		GameManager(float timer, Player player1, Player player2, std::vector<std::unique_ptr<Wall>> &wallsList, float WINDOW_HEIGHT, float WINDOW_WIDTH );
 		void Draw(sf::RenderWindow& window, sf::RectangleShape& shape);
 		void Update(float deltaTime);
+		void Menu(float timer);
+		void DrawMenu(sf::RenderWindow& window, sf::RectangleShape& shape, sf::RectangleShape& playButton, sf::RectangleShape& quitButton);
+		bool isPlaying;
 	private:
 		float timer;
 		std::vector<std::unique_ptr<Wall>> wallsList;
@@ -26,4 +29,5 @@ class GameManager
 		Bomb bomb;
 		float WINDOW_HEIGHT;
 		float WINDOW_WIDTH;
+		sf::Text titleText = sf::Text(font, "");
 };
