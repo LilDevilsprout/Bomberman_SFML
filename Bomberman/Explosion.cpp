@@ -21,3 +21,15 @@ sf::Vector2f Explosion::GetPosition()
 {
 	return position;
 }
+
+void Explosion::Draw(sf::RenderWindow& window)
+{
+	sf::RectangleShape shape;
+	shape.setOrigin(size);
+	shape.setPosition(position);
+	shape.setFillColor({255,106,0,255});
+	shape.setSize(size);
+	window.draw(shape);
+
+	
+}

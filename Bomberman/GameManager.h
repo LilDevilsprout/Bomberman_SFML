@@ -17,6 +17,7 @@ class GameManager
 		std::vector<std::unique_ptr<Wall>> wallsList;
 		std::vector<Player> playersList;
 		std::vector<std::unique_ptr<Bomb>> bombsList;
+		std::vector<std::unique_ptr<Explosion>> explosionList;
 		sf::Font font;
 		sf::Text timerText = sf::Text (font, "");
 		sf::Text player1ScoreText = sf::Text(font, "");
@@ -24,6 +25,7 @@ class GameManager
 		Player player1;
 		Player player2;
 		Bomb bomb;
+		Explosion explosion;
 		float WINDOW_HEIGHT;
 		float WINDOW_WIDTH;
 };
