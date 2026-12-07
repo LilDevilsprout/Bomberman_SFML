@@ -15,7 +15,7 @@ class Player
 		void MovePlayer(sf::Vector2f deplacement, float dt);
 		void ClampPlayer(sf::Vector2f max);
 
-		void DoCollision(std::vector<Wall>& walls);
+		void DoCollision(std::vector<std::unique_ptr<Wall>>& walls);
 		void CheckCollision(enum Collision::CollisionSide side, float strength);
 
 		//sf::CircleShape Draw();
