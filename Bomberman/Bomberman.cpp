@@ -1,80 +1,48 @@
 #pragma once
 #include <SFML/Graphics.hpp>
+#include <vector>
+
 #include "Player.h"
 #include "Bomb.h"
 #include "Explosion.h"
 #include "Wall.h"
+#include "GameManager.h"
 #include "Collision.h"
 
 #define WINDOW_HEIGHT 1080
 #define WINDOW_WIDTH 1920
 
-namespace // define Update, Draw and Destroy in here it'll be cleaner
-{
-    Collision check;
-
-    Player player{ sf::Vector2f { 500, 500} , 50 };
-
-    Wall wall1{ sf::Vector2f { 350, 800} , sf::Vector2f { 120, 120 } };
-    std::vector<Wall> walls { wall1 };
-
-    sf::CircleShape debugCercle;
-
-    void Update(float deltaTime)
-    {
-        player.movingDir = sf::Vector2f{ 0 , 0 };
-
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Z) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
-        {
-            player.movingDir.y = -1.f;
-        }
-        else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
-        {
-            player.movingDir.y = 1.f;
-        }
-
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Q) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
-        {
-            player.movingDir.x = -1.f;
-        }
-        else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
-        {
-            player.movingDir.x = 1.f;
-        }
-
-        if (player.movingDir.x != 0 && player.movingDir.y != 0)
-        {
-            float magnitude = std::sqrt(player.movingDir.x * player.movingDir.x + player.movingDir.y * player.movingDir.y);
-            player.movingDir.x /= magnitude;
-            player.movingDir.y /= magnitude;
-        }
-        player.movingDir.x *= player.speed;
-        player.movingDir.y *= player.speed;
-
-        
-        debugCercle.setRadius(20);
-        debugCercle.setOrigin({ 20, 20 });
-
-        // Collision::CollisionSide side = check.checkCircleRectCollision(player.Draw(), wall1.Draw(), &debugCercle);
-        // float strength = check.sdRoundBox(player.GetPosition() - wall1.position, wall1.size, player.Draw().getRadius());
-        // player.CheckCollision(side, strength);
-        //std::cout << strength << std::endl;
-        player.DoCollision(walls);
-
-        //player.SimulateMove(player.movingDir, deltaTime, walls);
-        player.MovePlayer(player.movingDir, deltaTime, walls);
-        player.ClampPlayer({ WINDOW_WIDTH, WINDOW_HEIGHT });
-    }
-}
-
 int main()
 {
+    Player player1{ sf::Vector2f{ 500, 500 } , 50 };
+    Player player2{ sf::Vector2f{ 600, 500 } , 50 };
 
-    sf::RenderWindow window(sf::VideoMode({ WINDOW_WIDTH, WINDOW_HEIGHT }), "SFML works!");
+    std::unique_ptr<Wall> wallSquare1 = std::make_unique<Wall>(sf::Vector2f{ 450, 450 }, sf::Vector2f{ 250, 250 });
+    std::unique_ptr<Wall> wallSquare2 = std::make_unique<Wall>(sf::Vector2f{ 450, 700 }, sf::Vector2f{ 250, 250 });
+    std::unique_ptr<Wall> wallSquare3 = std::make_unique<Wall>(sf::Vector2f{ 450, 950 } , sf::Vector2f{ 250, 250 });
+    
+    std::unique_ptr<Wall> wallBorderUp = std::make_unique<Wall>(sf::Vector2f{ 1825, 200 } , sf::Vector2f{ 3500, 200 });
+    std::unique_ptr<Wall> wallBorderDown = std::make_unique<Wall>(sf::Vector2f{ 1825, 1050 } , sf::Vector2f{ 3500, 200 });
+    std::unique_ptr<Wall> wallBorderLeft = std::make_unique<Wall>(sf::Vector2f{ 175, 1000 } , sf::Vector2f{ 200, 1700 });
+    std::unique_ptr<Wall> wallBorderRight = std::make_unique<Wall>(sf::Vector2f{ 1825, 1000 } , sf::Vector2f{ 200, 1700 });
+
+    std::vector<std::unique_ptr<Wall>> wallsList;
+
+    wallsList.push_back(std::move(wallBorderUp));
+    wallsList.push_back(std::move(wallBorderDown));
+    wallsList.push_back(std::move(wallBorderLeft));
+    wallsList.push_back(std::move(wallBorderRight));
+    wallsList.push_back(std::move(wallSquare1));
+    wallsList.push_back(std::move(wallSquare2));
+    wallsList.push_back(std::move(wallSquare3));    
+
+    GameManager gameManager(120.f, player1, player2, wallsList, WINDOW_HEIGHT, WINDOW_WIDTH);
+
+    sf::RenderWindow window(sf::VideoMode({ WINDOW_WIDTH, WINDOW_HEIGHT }), "BomberGuys!");
     sf::RectangleShape shape(sf::Vector2f { WINDOW_WIDTH, WINDOW_HEIGHT });
-    shape.setFillColor(sf::Color(100, 255, 100));
 
     sf::Clock clock;
+
     while (window.isOpen())
     {
         float deltaTime = clock.restart().asSeconds();
@@ -87,7 +55,7 @@ int main()
         }
 
         // Update
-        Update(deltaTime);
+        gameManager.Update(deltaTime);
 
         // Test
         //std::cout << player.movingDir.x << " , " << player.movingDir.y << std::endl;
@@ -97,14 +65,7 @@ int main()
         
         // Draw
         window.clear();
-        window.draw(shape);
-        player.Draw(&window);
-        window.draw(debugCercle);
-        for (Wall &wall : walls)
-        {
-            wall.Draw(&window);
-        }
-        window.display();
+        gameManager.Draw(window, shape);
 
         // Destroy
     }

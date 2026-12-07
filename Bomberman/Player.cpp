@@ -32,7 +32,7 @@ sf::Vector2f Player::GetPosition()
 	return position;
 }
 
-void Player::MovePlayer(sf::Vector2f deplacement, float dt, std::vector<Wall>& walls)
+void Player::MovePlayer(sf::Vector2f deplacement, float dt)
 {
 	position += deplacement * dt;
 }

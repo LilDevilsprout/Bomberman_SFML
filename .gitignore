@@ -4,6 +4,7 @@
 ## Get latest from https://github.com/github/gitignore/blob/main/VisualStudio.gitignore
 
 # CMake files
+launch.json
 CMakeUserPresets.json
 CMakeCache.txt
 CMakeFiles
@@ -14,6 +15,8 @@ _deps
 SFMLConfig.cmake
 SFMLConfigVersion.cmake
 SFML*Dependencies.cmake
+CmakeLists.txt
+CMakePresets.json
 
 # Test/coverage files
 *include.cmake

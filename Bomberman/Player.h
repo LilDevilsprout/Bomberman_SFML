@@ -12,7 +12,7 @@ class Player
 		~Player();
 
 		sf::Vector2f GetPosition();
-		void MovePlayer(sf::Vector2f deplacement, float dt, std::vector<Wall>& walls);
+		void MovePlayer(sf::Vector2f deplacement, float dt);
 		void ClampPlayer(sf::Vector2f max);
 
 		void DoCollision(std::vector<Wall>& walls);
@@ -26,12 +26,12 @@ class Player
 
 		sf::Vector2f movingDir;
 		float speed;
+		float timer;
+		float timeUntilBomb;
 	private:
 		sf::Vector2f position;
 		float radius;
 		bool isAlive;
 		bool canDropBomb;
-		float timer;
-		float timeUntilBomb;
 		sf::CircleShape thisShape;
 };

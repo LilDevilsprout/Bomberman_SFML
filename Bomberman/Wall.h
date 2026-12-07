@@ -1,11 +1,10 @@
 #pragma once
 #include <iostream>
 #include <SFML/Graphics.hpp>
-
+#include <vector>
 class Wall
 {
 	public:
-		Wall();
 		Wall(sf::Vector2f position, sf::Vector2f size);
 		~Wall();
 
@@ -17,4 +16,3 @@ class Wall
 	private:
 		sf::RectangleShape thisShape;
 };
-
