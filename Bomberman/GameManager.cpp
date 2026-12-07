@@ -42,7 +42,7 @@ void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
 
     for (std::unique_ptr<Wall>& wall : wallsList)
     {
-        wall->Draw(window);
+        wall->Draw(&window);
     }
 
     for (std::unique_ptr<Bomb>& bomb : bombsList)
@@ -50,8 +50,8 @@ void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
         bomb->Draw(window);
     }
 
-    player1.Draw(window);
-    player2.Draw(window);
+    player1.Draw(&window);
+    player2.Draw(&window);
     window.display();
 }
 

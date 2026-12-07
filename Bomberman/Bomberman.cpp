@@ -1,3 +1,4 @@
+#pragma once
 #include <SFML/Graphics.hpp>
 #include <vector>
 
@@ -6,14 +7,15 @@
 #include "Explosion.h"
 #include "Wall.h"
 #include "GameManager.h"
+#include "Collision.h"
 
 #define WINDOW_HEIGHT 1080
 #define WINDOW_WIDTH 1920
 
 int main()
 {
-    Player player1{ sf::Vector2f{ 500, 500 } , sf::Vector2f{ 100, 200 } };
-    Player player2{ sf::Vector2f{ 600, 500 } , sf::Vector2f{ 100, 200 } };
+    Player player1{ sf::Vector2f{ 500, 500 } , 50 };
+    Player player2{ sf::Vector2f{ 600, 500 } , 50 };
 
     std::unique_ptr<Wall> wallSquare1 = std::make_unique<Wall>(sf::Vector2f{ 450, 450 }, sf::Vector2f{ 250, 250 });
     std::unique_ptr<Wall> wallSquare2 = std::make_unique<Wall>(sf::Vector2f{ 450, 700 }, sf::Vector2f{ 250, 250 });
@@ -55,6 +57,12 @@ int main()
         // Update
         gameManager.Update(deltaTime);
 
+        // Test
+        //std::cout << player.movingDir.x << " , " << player.movingDir.y << std::endl;
+        // sf::RectangleShape wallShape = wall1.Draw(window);
+        // sf::CircleShape playerShape = player.Draw(window);
+        // std::cout << wallShape.getPosition().x << " , " << wallShape.getPosition().y << "----------" << playerShape.getPosition().x << " , " << playerShape.getPosition().y << std::endl;
+        
         // Draw
         window.clear();
         gameManager.Draw(window, shape);

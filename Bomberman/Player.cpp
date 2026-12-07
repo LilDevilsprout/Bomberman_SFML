@@ -1,14 +1,24 @@
 #include "Player.h"
 
 Player::Player()
-	:position({ 150.f , 150.f }), isAlive(true), canDropBomb(true), timer(0.f), timeUntilBomb(1.5f), size({100, 200}), speed(500)
+	:position({ 150.f , 150.f }), isAlive(true), canDropBomb(true), timer(0.f), timeUntilBomb(1.5f), radius(150), speed(500)
 {
+	thisShape.setOrigin({ radius, radius });
+	thisShape.setRadius(radius);
+	thisShape.setFillColor(sf::Color::Blue);
+	thisShape.setPosition(position);
+
 	std::cout << "Player has been created" << std::endl;
 }
 
-Player::Player(sf::Vector2f position, sf::Vector2f size)
-	:position(position), isAlive(true), canDropBomb(true), timer(0.f), timeUntilBomb(1.5f), size(size), speed(500)
+Player::Player(sf::Vector2f position, float radius)
+	:position(position), isAlive(true), canDropBomb(true), timer(0.f), timeUntilBomb(1.5f), radius(radius), speed(500)
 {
+	thisShape.setOrigin({ radius, radius });
+	thisShape.setRadius(radius);
+	thisShape.setFillColor(sf::Color::Blue);
+	thisShape.setPosition(position);
+
 	std::cout << "Player has been created at " << position.x << " , " << position.y << std::endl;
 }
 
@@ -29,18 +39,18 @@ void Player::MovePlayer(sf::Vector2f deplacement, float dt)
 
 void Player::ClampPlayer(sf::Vector2f max)
 {
-	if (position.x < 0 + (size.x / 2))
+	if (position.x < 0 + radius)
 	{
-		position.x = 0 + (size.x / 2);
+		position.x = 0 + radius;
 	}
 	else if (position.x > max.x)
 	{
 		position.x = max.x;
 	}
 
-	if (position.y < 0 + (size.y / 2))
+	if (position.y < 0 + radius)
 	{			 
-		position.y = 0 + (size.y / 2);
+		position.y = 0 + radius;
 	}
 	else if (position.y > max.y)
 	{
@@ -48,14 +58,49 @@ void Player::ClampPlayer(sf::Vector2f max)
 	}
 }
 
-void Player::Draw(sf::RenderWindow& window)
+void Player::DoCollision(std::vector<Wall>& walls)
 {
-	sf::RectangleShape shape;
-	shape.setSize(size / 2.f);
-	shape.setOrigin(size / 2.f);
-	shape.setPosition(position);
-	shape.setFillColor(sf::Color::Blue); // maybe change color to a variable of Player
-	window.draw(shape);
+	for (Wall& wall : walls)
+	{
+		Collision::sdRoundBox;
+		Collision::CollisionSide side = Collision::checkCircleRectCollision(Draw(), wall.Draw());
+		float strength = Collision::sdRoundBox(position - wall.position, wall.size, Draw().getRadius());
+		CheckCollision(side, strength);
+	}
+}
+
+void Player::CheckCollision(enum Collision::CollisionSide side, float strength)
+{
+	switch (side)
+	{
+	case Collision::CollisionSide::None:
+		break;
+	case Collision::CollisionSide::Top:
+		movingDir.y += strength * speed * 2;
+		break;
+	case Collision::CollisionSide::Bottom:
+		movingDir.y -= strength * speed * 2;
+		break;
+	case Collision::CollisionSide::Left:
+		movingDir.x += strength * speed * 2;
+		break;
+	case Collision::CollisionSide::Right:
+		movingDir.x -= strength * speed * 2;
+		break;
+	default:
+		break;
+	}
+}
+
+sf::CircleShape Player::Draw(sf::RenderWindow* window)
+{
+	thisShape.setPosition(position);
+
+	if (window != nullptr)
+	{
+		window->draw(thisShape);
+	}
+	return thisShape;
 }
 
 void Player::SetAlive(bool value)
