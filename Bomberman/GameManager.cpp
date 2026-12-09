@@ -1,11 +1,11 @@
 #include "GameManager.h"
-#include <SFML/Graphics.hpp>
 
 
 GameManager::GameManager(float timer, Player player1, Player player2, std::vector<std::unique_ptr<Wall>>& wallsList, float WINDOW_HEIGHT, float WINDOW_WIDTH)
     : timer(timer), player1(player1), player2(player2), WINDOW_HEIGHT(WINDOW_HEIGHT), WINDOW_WIDTH(WINDOW_WIDTH), isPlaying(false)
-
 {
+    ScreenFade::init();
+
     font.openFromFile("arial.ttf");
 
     timerText.setPosition({ (WINDOW_WIDTH / 2) - 25 ,5 });
@@ -28,6 +28,8 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
         this->wallsList.push_back(std::move(wall));
     }
 
+    #pragma region Menu
+
     titleText.setString("Bomber Guys !");
     titleText.setPosition({ (WINDOW_WIDTH / 2) - 150 ,20 });
     titleText.setStyle(sf::Text::Bold);
@@ -43,7 +45,7 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
     playButton.setSize(sf::Vector2f{ 450, 150 });
     playButton.setOrigin({ (playButton.getSize().x / 2), (playButton.getSize().y / 2) });
     playButton.setPosition({ (WINDOW_WIDTH / 2), (WINDOW_HEIGHT / 2) });
-    playButton.setFillColor(sf::Color::Green);
+    playButton.setFillColor(sf::Color{ 125, 255, 125 });
 
     quitText.setString("Quit");
     quitText.setPosition({ (WINDOW_WIDTH / 2) - 60, (WINDOW_HEIGHT / 2) + (playButton.getSize().y * 2) - 30 });
@@ -54,7 +56,10 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
     quitButton.setSize(sf::Vector2f{ 450, 150 });
     quitButton.setOrigin({ (quitButton.getSize().x / 2), (quitButton.getSize().y / 2) });
     quitButton.setPosition({ (WINDOW_WIDTH / 2), (WINDOW_HEIGHT / 2) + (playButton.getSize().y * 2) });
-    quitButton.setFillColor(sf::Color::Red);
+    quitButton.setFillColor(sf::Color{255, 125, 125});
+
+    #pragma endregion
+
 }
 
 void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
@@ -80,6 +85,9 @@ void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
 
     player1.Draw(&window);
     player2.Draw(&window);
+
+    ScreenFade::draw(window);
+
     window.display();
 }
 
@@ -88,31 +96,37 @@ void GameManager::Update(float deltaTime)
     timer -= deltaTime;
     player1.timer += deltaTime;
 
+    ScreenFade::update(deltaTime);
+
     player1.movingDir = sf::Vector2f{ 0 , 0 };
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Z) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
+    if (ScreenFade::_isFinished)
     {
-        player1.movingDir.y = -1.f;
-    }
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
-    {
-        player1.movingDir.y = 1.f;
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Z) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
+        {
+            player1.movingDir.y = -1.f;
+        }
+        else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
+        {
+            player1.movingDir.y = 1.f;
+        }
+
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Q) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
+        {
+            player1.movingDir.x = -1.f;
+        }
+        else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
+        {
+            player1.movingDir.x = 1.f;
+        }
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::E) && (player1.timer > player1.timeUntilBomb))
+        {
+            std::unique_ptr<Bomb> bomb = std::make_unique<Bomb>(player1.GetPosition() , sf::Vector2f{ 20, 20 }, 20.f);
+            bombsList.push_back(std::move(bomb));
+            player1.timer = 0.f;
+        }
     }
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Q) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
-    {
-        player1.movingDir.x = -1.f;
-    }
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
-    {
-        player1.movingDir.x = 1.f;
-    }
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::E) && (player1.timer > player1.timeUntilBomb))
-    {
-        std::unique_ptr<Bomb> bomb = std::make_unique<Bomb>(player1.GetPosition() , sf::Vector2f{ 20, 20 }, 20.f);
-        bombsList.push_back(std::move(bomb));
-        player1.timer = 0.f;
-    }
 
     if (player1.movingDir.x != 0 && player1.movingDir.y != 0)
     {
@@ -174,19 +188,26 @@ void GameManager::Update(float deltaTime)
     }
 }
 
-void GameManager::Menu(float timer, sf::RenderWindow& window)
+void GameManager::UpdateMenu(float deltaTime, sf::RenderWindow& window, float timer)
 {
+    ScreenFade::update(deltaTime);
+
     this->timer = timer;
     // player1.score = 0.f;
     // player2.score = 0.f;
 
     sf::Vector2f mousePos = sf::Vector2f(sf::Mouse::getPosition(window));
 
-    if (playButton.getGlobalBounds().contains(mousePos))
+    if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
     {
-        if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
+        if (playButton.getGlobalBounds().contains(mousePos))
         {
+            ScreenFade::instantInToOut({ 208, 247, 255});
             isPlaying = true;
+        }
+        else if (quitButton.getGlobalBounds().contains(mousePos))
+        {
+            window.close();
         }
     }
 }
@@ -204,6 +225,8 @@ void GameManager::DrawMenu(sf::RenderWindow& window, sf::RectangleShape& shape)
     window.draw(quitText);
 
     window.draw(titleText);
+
+    ScreenFade::draw(window);
 
     window.display();
 }

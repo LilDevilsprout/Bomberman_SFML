@@ -124,7 +124,7 @@ int main()
         else // Is in the menu
         {
             // Update
-            gameManager.Menu(120.f, window);
+            gameManager.UpdateMenu(deltaTime, window, 120.f);
 
             // Draw
             window.clear();

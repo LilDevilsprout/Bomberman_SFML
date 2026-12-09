@@ -5,6 +5,7 @@
 #include "Bomb.h"
 #include "Explosion.h"
 #include "Wall.h"
+#include "ScreenFade.h"
 
 class GameManager
 {
@@ -12,7 +13,7 @@ class GameManager
 		GameManager(float timer, Player player1, Player player2, std::vector<std::unique_ptr<Wall>> &wallsList, float WINDOW_HEIGHT, float WINDOW_WIDTH );
 		void Draw(sf::RenderWindow& window, sf::RectangleShape& shape);
 		void Update(float deltaTime);
-		void Menu(float timer, sf::RenderWindow& window);
+		void UpdateMenu(float deltaTime, sf::RenderWindow& window, float timer);
 		void DrawMenu(sf::RenderWindow& window, sf::RectangleShape& shape);
 		bool isPlaying;
 	private:
