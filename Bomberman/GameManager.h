@@ -5,6 +5,7 @@
 #include "Bomb.h"
 #include "Explosion.h"
 #include "Wall.h"
+#include "ScreenFade.h"
 
 enum class GameState
 {
@@ -19,11 +20,12 @@ class GameManager
 		GameManager(float timer, Player player1, Player player2, std::vector<std::unique_ptr<Wall>> &wallsList, float WINDOW_HEIGHT, float WINDOW_WIDTH );
 		void Draw(sf::RenderWindow& window, sf::RectangleShape& shape);
 		void Update(float deltaTime);
-		void Menu(float timer);
-		void Results(float timer);
-		void DrawMenu(sf::RenderWindow& window, sf::RectangleShape& shape, sf::RectangleShape& playButton, sf::RectangleShape& quitButton);
-		void DrawResults(sf::RenderWindow& window, sf::RectangleShape& shape, sf::RectangleShape& againButton, sf::RectangleShape& quitButton);
+		void UpdateMenu(float deltaTime, sf::RenderWindow & window, float timer);
+		void Results(sf::RenderWindow& window, float timer);
+		void DrawMenu(sf::RenderWindow& window, sf::RectangleShape& shape);
+		void DrawResults(sf::RenderWindow& window, sf::RectangleShape& shape);
 		GameState currentState;
+		
 	private:
 		float timer;
 		std::vector<std::unique_ptr<Wall>> wallsList;
@@ -34,11 +36,15 @@ class GameManager
 		sf::Text timerText = sf::Text (font, "");
 		sf::Text player1ScoreText = sf::Text(font, "");
 		sf::Text player2ScoreText = sf::Text(font, "");
+		sf::Text titleText = sf::Text(font, "");
+		sf::Text playText = sf::Text(font, "");
+		sf::Text quitText = sf::Text(font, "");
+		sf::RectangleShape playButton;
+		sf::RectangleShape quitButton;
 		Player player1;
 		Player player2;
 		Bomb bomb;
 		Explosion explosion;
 		float WINDOW_HEIGHT;
 		float WINDOW_WIDTH;
-		sf::Text titleText = sf::Text(font, "");
 };

@@ -1,10 +1,12 @@
 #include "GameManager.h"
-#include <SFML/Graphics.hpp>
+
 
 GameManager::GameManager(float timer, Player player1, Player player2, std::vector<std::unique_ptr<Wall>> &wallsList, float WINDOW_HEIGHT, float WINDOW_WIDTH) 
     : timer(timer), player1(player1), player2(player2), WINDOW_HEIGHT(WINDOW_HEIGHT), WINDOW_WIDTH(WINDOW_WIDTH), currentState(GameState::onMenu)
 
 {
+    ScreenFade::init();
+
     font.openFromFile("arial.ttf");
 
     timerText.setPosition({ (WINDOW_WIDTH / 2) - 25 ,5 });
@@ -27,11 +29,38 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
         this->wallsList.push_back(std::move(wall));
     }
 
-    titleText.setString("Bomber Man !");
+    #pragma region Menu
+
+    titleText.setString("Bomber Guys !");
     titleText.setPosition({ (WINDOW_WIDTH / 2) - 150 ,20 });
     titleText.setStyle(sf::Text::Bold);
     titleText.setCharacterSize(50);
     titleText.setFillColor(sf::Color::Black);
+
+    playText.setString("Play");
+    playText.setPosition({ (WINDOW_WIDTH / 2) - 60, (WINDOW_HEIGHT / 2) - 30});
+    playText.setStyle(sf::Text::Bold);
+    playText.setCharacterSize(50);
+    playText.setFillColor(sf::Color::Black);
+
+    playButton.setSize(sf::Vector2f{ 450, 150 });
+    playButton.setOrigin({ (playButton.getSize().x / 2), (playButton.getSize().y / 2) });
+    playButton.setPosition({ (WINDOW_WIDTH / 2), (WINDOW_HEIGHT / 2) });
+    playButton.setFillColor(sf::Color{ 125, 255, 125 });
+
+    quitText.setString("Quit");
+    quitText.setPosition({ (WINDOW_WIDTH / 2) - 60, (WINDOW_HEIGHT / 2) + (playButton.getSize().y * 2) - 30 });
+    quitText.setStyle(sf::Text::Bold);
+    quitText.setCharacterSize(50);
+    quitText.setFillColor(sf::Color::Black);
+
+    quitButton.setSize(sf::Vector2f{ 450, 150 });
+    quitButton.setOrigin({ (quitButton.getSize().x / 2), (quitButton.getSize().y / 2) });
+    quitButton.setPosition({ (WINDOW_WIDTH / 2), (WINDOW_HEIGHT / 2) + (playButton.getSize().y * 2) });
+    quitButton.setFillColor(sf::Color{255, 125, 125});
+
+    #pragma endregion
+
 }
 
 void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
@@ -64,6 +93,9 @@ void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
 
     player1.Draw(&window);
     player2.Draw(&window);
+
+    ScreenFade::draw(window);
+
     window.display();
 }
 
@@ -77,31 +109,37 @@ void GameManager::Update(float deltaTime)
     player1.timer += deltaTime;
     player2.timer += deltaTime;
 
+    ScreenFade::update(deltaTime);
+
     player1.movingDir = sf::Vector2f{ 0 , 0 };
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Z) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
+    if (ScreenFade::_isFinished)
     {
-        player1.movingDir.y = -1.f;
-    }
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
-    {
-        player1.movingDir.y = 1.f;
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Z) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
+        {
+            player1.movingDir.y = -1.f;
+        }
+        else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
+        {
+            player1.movingDir.y = 1.f;
+        }
+
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Q) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
+        {
+            player1.movingDir.x = -1.f;
+        }
+        else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
+        {
+            player1.movingDir.x = 1.f;
+        }
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::E) && (player1.timer > player1.timeUntilBomb))
+        {
+            std::unique_ptr<Bomb> bomb = std::make_unique<Bomb>(player1.GetPosition() , sf::Vector2f{ 20, 20 }, 20.f);
+            bombsList.push_back(std::move(bomb));
+            player1.timer = 0.f;
+        }
     }
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Q) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
-    {
-        player1.movingDir.x = -1.f;
-    }
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
-    {
-        player1.movingDir.x = 1.f;
-    }
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::E) && (player1.timer > player1.timeUntilBomb))
-    {
-        std::unique_ptr<Bomb> bomb = std::make_unique<Bomb>(player1.GetPosition() , sf::Vector2f{ 20, 20 }, 20.f);
-        bombsList.push_back(std::move(bomb));
-        player1.timer = 0.f;
-    }
 
     if (player1.movingDir.x != 0 && player1.movingDir.y != 0)
     {
@@ -158,8 +196,8 @@ void GameManager::Update(float deltaTime)
     player2.ClampPlayer({ WINDOW_WIDTH, WINDOW_HEIGHT });
 
     timerText.setString(std::to_string(int(timer)));
-    player1ScoreText.setString("Player 1 : 0" /* + std::to_string(int(player1.score))*/);
-    player2ScoreText.setString("Player 2 : 0" /* + std::to_string(int(player2.score))*/);
+    player1ScoreText.setString("Player 1 : " + std::to_string(int(player1.score)));
+    player2ScoreText.setString("Player 2 : " + std::to_string(int(player2.score)));
 
     //Bomb Manager : 
 
@@ -192,49 +230,73 @@ void GameManager::Update(float deltaTime)
     }
 }
 
-void GameManager::Menu(float timer)
+void GameManager::UpdateMenu(float deltaTime, sf::RenderWindow& window, float timer)
 {
-    this->timer = timer;
-    // player1.score = 0.f;
-    // player2.score = 0.f;
+    ScreenFade::update(deltaTime);
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space))
+    this->timer = timer;
+    player1.score = 0.f;
+    player2.score = 0.f;
+
+    sf::Vector2f mousePos = sf::Vector2f(sf::Mouse::getPosition(window));
+
+    if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
     {
-        currentState = GameState::isPlaying;
+        if (playButton.getGlobalBounds().contains(mousePos))
+        {
+            ScreenFade::instantInToOut({ 208, 247, 255});
+            currentState = GameState::isPlaying;
+        }
+        else if (quitButton.getGlobalBounds().contains(mousePos))
+        {
+            window.close();
+        }
     }
 }
 
-void GameManager::DrawMenu(sf::RenderWindow& window, sf::RectangleShape& shape, sf::RectangleShape& playButton, sf::RectangleShape& quitButton)
+void GameManager::DrawMenu(sf::RenderWindow& window, sf::RectangleShape& shape)
 {
     window.clear();
 
     shape.setFillColor({ 208, 247, 255, 255 });
     window.draw(shape);
 
-    playButton.setPosition({ 960, 540 });
-    playButton.setFillColor(sf::Color::Green);
     window.draw(playButton);
-    quitButton.setPosition({ 960, 740 });
-    quitButton.setFillColor(sf::Color::Red);
     window.draw(quitButton);
+    window.draw(playText);
+    window.draw(quitText);
 
     window.draw(titleText);
+
+    ScreenFade::draw(window);
 
     window.display();
 }
 
-void GameManager::Results(float timer)
+void GameManager::Results(sf::RenderWindow& window, float timer)
 {
     this->timer = timer;
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space))
+    player1.score = 0.f;
+    player2.score = 0.f;
+
+    sf::Vector2f mousePos = sf::Vector2f(sf::Mouse::getPosition(window));
+
+    if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
     {
-        currentState = GameState::isPlaying;
-        player1 = { sf::Vector2f{ 195, 300 } , 40 };
-        player2 = { sf::Vector2f{ 1680, 890 } , 40 };
+        if (playButton.getGlobalBounds().contains(mousePos))
+        {
+            currentState = GameState::isPlaying;
+            player1 = { sf::Vector2f{ 195, 300 } , 40 };
+            player2 = { sf::Vector2f{ 1680, 890 } , 40 };
+        }
+        else if (quitButton.getGlobalBounds().contains(mousePos))
+        {
+            window.close();
+        }
     }
 }
 
-void GameManager::DrawResults(sf::RenderWindow& window, sf::RectangleShape& shape, sf::RectangleShape& againButton, sf::RectangleShape& quitButton)
+void GameManager::DrawResults(sf::RenderWindow& window, sf::RectangleShape& shape)
 {
     window.clear();
 
@@ -245,12 +307,10 @@ void GameManager::DrawResults(sf::RenderWindow& window, sf::RectangleShape& shap
     window.draw(player1ScoreText);
     player2ScoreText.setPosition({ WINDOW_WIDTH / 4 * 2.5f , 200});
     window.draw(player2ScoreText);
-    againButton.setPosition({ 960, 540 });
-    againButton.setFillColor(sf::Color::Green);
-    window.draw(againButton);
-    quitButton.setPosition({ 960, 740 });
-    quitButton.setFillColor(sf::Color::Red);
+    window.draw(playButton);
     window.draw(quitButton);
+    window.draw(playText);
+    window.draw(quitText);
 
     window.display();
 }

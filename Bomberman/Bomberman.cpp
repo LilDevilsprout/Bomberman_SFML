@@ -86,7 +86,7 @@ int main()
 
 #pragma endregion
 
-    GameManager gameManager(120.f, player1, player2, wallsList, WINDOW_HEIGHT, WINDOW_WIDTH);
+    GameManager gameManager(5.f, player1, player2, wallsList, WINDOW_HEIGHT, WINDOW_WIDTH);
 
     sf::RectangleShape playButton(sf::Vector2f{ 300, 150 });
     playButton.setOrigin({ (playButton.getSize().x / 2), (playButton.getSize().x / 2) });
@@ -131,20 +131,20 @@ int main()
         else if (gameManager.currentState == GameState::onMenu)// Is in the menu
         {
             // Update
-            gameManager.Menu(120.f);
+            gameManager.UpdateMenu(deltaTime, window, 5.f);
 
             // Draw
             window.clear();
-            gameManager.DrawMenu(window, shape, playButton, quitButton);
+            gameManager.DrawMenu(window, shape);
         }
         else if (gameManager.currentState == GameState::onResult)
         {
             // Update
-            gameManager.Results(120.f);
+            gameManager.Results(window, 5.f);
 
             // Draw
             window.clear();
-            gameManager.DrawResults(window, shape, againButton, quitButton);
+            gameManager.DrawResults(window, shape);
         }
         
         // Destroy
