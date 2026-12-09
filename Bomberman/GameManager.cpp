@@ -154,33 +154,39 @@ void GameManager::Update(float deltaTime)
 
     //Bomb Manager : 
 
-    for (std::unique_ptr<Bomb> &bomb : bombsList)
+    for(int i = 0; i < bombsList.size(); i++)
     {
-        std::cout << "je touche " << std::endl;
-        bomb->timer += deltaTime;
-        std::cout << bomb->timer << std::endl;
-        if (bomb->timer >= bomb->timeUntilExplode)
+        bombsList[i]->timer += deltaTime;
+
+        if (bombsList[i]->timer >= bombsList[i]->timeUntilExplode)
         {
-            std::cout << "je touche le destructeur" << std::endl;
-            std::unique_ptr<Explosion> explosion = std::make_unique<Explosion>(bomb->GetPosition() , sf::Vector2f{ 500, 50 },sf::Vector2f{ 50, 500 });
+
+            std::unique_ptr<Explosion> explosion = std::make_unique<Explosion>(bombsList[i]->GetPosition() , sf::Vector2f{ 500, 50 },sf::Vector2f{ 50, 500 });
             explosionList.push_back(std::move(explosion));
 
-            bomb->~Bomb();
-            std::vector<std::unique_ptr<Bomb>>::iterator it = bombsList.begin();
-            it=bombsList.erase(it);
+            bombsList[i]->~Bomb();
+
+            bombsList.erase(bombsList.begin());
             
 
         }
+
+
     }
-    for(std::unique_ptr<Explosion> &explosion : explosionList)
+
+
+    for (int i = 0; i <explosionList.size(); i++)
     {
-        explosion->timer += deltaTime;
-        if (explosion->timer >= explosion->timeUntilStopExplosion)
+        explosionList[i]->timer += deltaTime;
+        if (explosionList[i]->timer >= explosionList[i]->timeUntilStopExplosion)
         {
-            explosion->~Explosion();
-            std::vector<std::unique_ptr<Explosion>>::iterator it = explosionList.begin();
-            it=explosionList.erase(it);
+            explosionList[i]->~Explosion();
+
+
+            explosionList.erase(explosionList.begin());
+            
         }
     }
+
     
 }
