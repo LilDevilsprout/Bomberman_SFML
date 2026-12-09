@@ -69,6 +69,23 @@ void Player::DoCollision(std::vector<std::unique_ptr<Wall>>& walls)
 	}
 }
 
+void Player::DoExplosionCollision(std::vector<std::unique_ptr<Explosion>>& explosions)
+{
+	for (std::unique_ptr<Explosion>& explosion : explosions)
+	{
+		Collision::sdRoundBox;
+		// Collision::CollisionSide side = Collision::checkCircleRectCollision(Draw(), explosion->Draw());
+		float strength = Collision::sdRoundBox(position - explosion->position, explosion->size, Draw().getRadius());
+		float strength2 = Collision::sdRoundBox(position - explosion->position, explosion->size2, Draw().getRadius());
+		// CheckCollision(side, strength);
+		if (strength <= 0 || strength2 <= 0)
+		{
+			isAlive = false;
+			std::cout<< "je meurt"<< std::endl;
+		}
+	}
+}
+
 void Player::CheckCollision(enum Collision::CollisionSide side, float strength)
 {
 	switch (side)
