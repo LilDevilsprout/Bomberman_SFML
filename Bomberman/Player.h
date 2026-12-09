@@ -13,6 +13,7 @@ class Player
 		~Player();
 
 		sf::Vector2f GetPosition();
+		void SetPosition(sf::Vector2f pos);
 		void MovePlayer(sf::Vector2f deplacement, float dt);
 		void ClampPlayer(sf::Vector2f max);
 

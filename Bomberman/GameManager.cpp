@@ -252,6 +252,8 @@ void GameManager::UpdateMenu(float deltaTime, sf::RenderWindow& window, float ti
     {
         if (playButton.getGlobalBounds().contains(mousePos))
         {
+            player1.SetPosition(sf::Vector2f{ 195, 300 });
+            player2.SetPosition(sf::Vector2f{ 1680, 890 });
             ScreenFade::instantInToOut({ 208, 247, 255});
             currentState = GameState::isPlaying;
         }
@@ -293,9 +295,9 @@ void GameManager::Results(sf::RenderWindow& window, float timer)
     {
         if (playButton.getGlobalBounds().contains(mousePos))
         {
+            player1.SetPosition(sf::Vector2f{ 195, 300 });
+            player2.SetPosition(sf::Vector2f{ 1680, 890 });
             currentState = GameState::isPlaying;
-            player1 = { sf::Vector2f{ 195, 300 } , 40 };
-            player2 = { sf::Vector2f{ 1680, 890 } , 40 };
         }
         else if (quitButton.getGlobalBounds().contains(mousePos))
         {
