@@ -6,6 +6,13 @@
 #include "Explosion.h"
 #include "Wall.h"
 
+enum class GameState
+{
+	onMenu,
+	isPlaying,
+	onResult
+};
+
 class GameManager
 {
 	public:
@@ -13,8 +20,10 @@ class GameManager
 		void Draw(sf::RenderWindow& window, sf::RectangleShape& shape);
 		void Update(float deltaTime);
 		void Menu(float timer);
+		void Results(float timer);
 		void DrawMenu(sf::RenderWindow& window, sf::RectangleShape& shape, sf::RectangleShape& playButton, sf::RectangleShape& quitButton);
-		bool isPlaying;
+		void DrawResults(sf::RenderWindow& window, sf::RectangleShape& shape, sf::RectangleShape& againButton, sf::RectangleShape& quitButton);
+		GameState currentState;
 	private:
 		float timer;
 		std::vector<std::unique_ptr<Wall>> wallsList;
