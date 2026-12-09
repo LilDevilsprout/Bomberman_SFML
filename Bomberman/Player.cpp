@@ -81,7 +81,7 @@ void Player::DoExplosionCollision(std::vector<std::unique_ptr<Explosion>>& explo
 		if (strength <= 0 || strength2 <= 0)
 		{
 			isAlive = false;
-			std::cout<< "je meurt"<< std::endl;
+			// std::cout<< "je meurt"<< std::endl;
 		}
 	}
 }
