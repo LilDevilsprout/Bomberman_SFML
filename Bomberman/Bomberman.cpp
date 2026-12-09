@@ -14,8 +14,8 @@
 
 int main()
 {
-    Player player1{ sf::Vector2f{ 500, 500 } , 40 };
-    Player player2{ sf::Vector2f{ 600, 500 } , 40 };
+    Player player1{ sf::Vector2f{ 195, 300 } , 40 };
+    Player player2{ sf::Vector2f{ 1680, 890 } , 40 };
 
 #pragma region Wall creation
 
@@ -86,7 +86,14 @@ int main()
 
 #pragma endregion
 
-    GameManager gameManager(120.f, player1, player2, wallsList, WINDOW_HEIGHT, WINDOW_WIDTH);
+    GameManager gameManager(5.f, player1, player2, wallsList, WINDOW_HEIGHT, WINDOW_WIDTH);
+
+    sf::RectangleShape playButton(sf::Vector2f{ 300, 150 });
+    playButton.setOrigin({ (playButton.getSize().x / 2), (playButton.getSize().x / 2) });
+    sf::RectangleShape quitButton(sf::Vector2f{ 300, 150 });
+    quitButton.setOrigin({ (quitButton.getSize().x / 2), (quitButton.getSize().x / 2) });
+    sf::RectangleShape againButton(sf::Vector2f{ 300, 150 });
+    againButton.setOrigin({ (againButton.getSize().x / 2), (againButton.getSize().x / 2) });
 
     sf::RenderWindow window(sf::VideoMode({ WINDOW_WIDTH, WINDOW_HEIGHT }), "BomberGuys!");
     sf::RectangleShape shape(sf::Vector2f { WINDOW_WIDTH, WINDOW_HEIGHT });
@@ -107,12 +114,12 @@ int main()
         // close window on "escape" key pressed
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Escape))
         {
-            gameManager.isPlaying = false;
+            gameManager.currentState = GameState::onMenu;
             // window.close();
         }
 
         // Game State
-        if (gameManager.isPlaying) // Is playing
+        if (gameManager.currentState == GameState::isPlaying) // Is playing
         {
             // Update
             gameManager.Update(deltaTime);
@@ -121,14 +128,23 @@ int main()
             window.clear();
             gameManager.Draw(window, shape);
         }
-        else // Is in the menu
+        else if (gameManager.currentState == GameState::onMenu)// Is in the menu
         {
             // Update
-            gameManager.UpdateMenu(deltaTime, window, 120.f);
+            gameManager.UpdateMenu(deltaTime, window, 5.f);
 
             // Draw
             window.clear();
             gameManager.DrawMenu(window, shape);
+        }
+        else if (gameManager.currentState == GameState::onResult)
+        {
+            // Update
+            gameManager.Results(window, 5.f);
+
+            // Draw
+            window.clear();
+            gameManager.DrawResults(window, shape);
         }
         
         // Destroy

@@ -28,6 +28,7 @@ class Player
 		float speed;
 		float timer;
 		float timeUntilBomb;
+		int score;
 	private:
 		sf::Vector2f position;
 		float radius;

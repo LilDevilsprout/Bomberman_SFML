@@ -1,8 +1,9 @@
 #include "GameManager.h"
 
 
-GameManager::GameManager(float timer, Player player1, Player player2, std::vector<std::unique_ptr<Wall>>& wallsList, float WINDOW_HEIGHT, float WINDOW_WIDTH)
-    : timer(timer), player1(player1), player2(player2), WINDOW_HEIGHT(WINDOW_HEIGHT), WINDOW_WIDTH(WINDOW_WIDTH), isPlaying(false)
+GameManager::GameManager(float timer, Player player1, Player player2, std::vector<std::unique_ptr<Wall>> &wallsList, float WINDOW_HEIGHT, float WINDOW_WIDTH) 
+    : timer(timer), player1(player1), player2(player2), WINDOW_HEIGHT(WINDOW_HEIGHT), WINDOW_WIDTH(WINDOW_WIDTH), currentState(GameState::onMenu)
+
 {
     ScreenFade::init();
 
@@ -70,7 +71,9 @@ void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
     window.draw(shape);
 
     window.draw(timerText);
+    player1ScoreText.setPosition({ WINDOW_WIDTH / 6 ,5 });
     window.draw(player1ScoreText);
+    player2ScoreText.setPosition({ ((WINDOW_WIDTH / 6) * 4.25f) ,5 });
     window.draw(player2ScoreText);
 
     for (std::unique_ptr<Wall>& wall : wallsList)
@@ -81,6 +84,11 @@ void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
     for (std::unique_ptr<Bomb>& bomb : bombsList)
     {
         bomb->Draw(window);
+    }
+
+    for (std::unique_ptr<Explosion>& explosion : explosionList)
+    {
+        explosion->Draw(window);
     }
 
     player1.Draw(&window);
@@ -94,7 +102,12 @@ void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
 void GameManager::Update(float deltaTime)
 {
     timer -= deltaTime;
+    if (timer <= 0.f)
+    {
+        currentState = GameState::onResult;
+    }
     player1.timer += deltaTime;
+    player2.timer += deltaTime;
 
     ScreenFade::update(deltaTime);
 
@@ -158,9 +171,15 @@ void GameManager::Update(float deltaTime)
     {
         player2.movingDir.x = -1.f;
     }
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::M))
+    else if ((sf::Keyboard::isKeyPressed(sf::Keyboard::Key::M)) || (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Semicolon)))
     {
         player2.movingDir.x = 1.f;
+    }
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::P)  && (player2.timer > player2.timeUntilBomb))
+    {
+        std::unique_ptr<Bomb> bomb = std::make_unique<Bomb>(player2.GetPosition() , sf::Vector2f{ 20, 20 }, 20.f);
+        bombsList.push_back(std::move(bomb));
+        player2.timer = 0.f;
     }
 
     if (player2.movingDir.x != 0 && player2.movingDir.y != 0)
@@ -177,14 +196,37 @@ void GameManager::Update(float deltaTime)
     player2.ClampPlayer({ WINDOW_WIDTH, WINDOW_HEIGHT });
 
     timerText.setString(std::to_string(int(timer)));
-    player1ScoreText.setString("Player 1 : 0" /* + std::to_string(int(player1.score))*/);
-    player2ScoreText.setString("Player 2 : 0" /* + std::to_string(int(player2.score))*/);
+    player1ScoreText.setString("Player 1 : " + std::to_string(int(player1.score)));
+    player2ScoreText.setString("Player 2 : " + std::to_string(int(player2.score)));
 
     //Bomb Manager : 
 
-    for (std::unique_ptr<Bomb> &bomb : bombsList)
+    for(int i = 0 ;i < bombsList.size(); i++)
     {
-       bomb->timer += deltaTime;
+        bombsList[i]->timer += deltaTime;
+
+        if (bombsList[i]->timer >= bombsList[i]->timeUntilExplode)
+        {
+
+            std::unique_ptr<Explosion> explosion = std::make_unique<Explosion>(bombsList[i]->GetPosition() , sf::Vector2f{ 500, 50 },sf::Vector2f{ 50, 500 });
+            explosionList.push_back(std::move(explosion));
+
+            bombsList[i]->~Bomb();
+
+            bombsList.erase(bombsList.begin());
+        }
+    }
+
+    for (int j = 0; j < explosionList.size(); j++)
+    {
+        explosionList[j]->timer += deltaTime;
+        std::cout << explosionList[j]->timer << std::endl;
+        if (explosionList[j]->timer >= explosionList[j]->timeUntilStopExplosion)
+        {
+            explosionList[j]->~Explosion();
+
+            explosionList.erase(explosionList.begin());
+        }
     }
 }
 
@@ -193,8 +235,8 @@ void GameManager::UpdateMenu(float deltaTime, sf::RenderWindow& window, float ti
     ScreenFade::update(deltaTime);
 
     this->timer = timer;
-    // player1.score = 0.f;
-    // player2.score = 0.f;
+    player1.score = 0.f;
+    player2.score = 0.f;
 
     sf::Vector2f mousePos = sf::Vector2f(sf::Mouse::getPosition(window));
 
@@ -203,7 +245,7 @@ void GameManager::UpdateMenu(float deltaTime, sf::RenderWindow& window, float ti
         if (playButton.getGlobalBounds().contains(mousePos))
         {
             ScreenFade::instantInToOut({ 208, 247, 255});
-            isPlaying = true;
+            currentState = GameState::isPlaying;
         }
         else if (quitButton.getGlobalBounds().contains(mousePos))
         {
@@ -227,6 +269,48 @@ void GameManager::DrawMenu(sf::RenderWindow& window, sf::RectangleShape& shape)
     window.draw(titleText);
 
     ScreenFade::draw(window);
+
+    window.display();
+}
+
+void GameManager::Results(sf::RenderWindow& window, float timer)
+{
+    this->timer = timer;
+    player1.score = 0.f;
+    player2.score = 0.f;
+
+    sf::Vector2f mousePos = sf::Vector2f(sf::Mouse::getPosition(window));
+
+    if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
+    {
+        if (playButton.getGlobalBounds().contains(mousePos))
+        {
+            currentState = GameState::isPlaying;
+            player1 = { sf::Vector2f{ 195, 300 } , 40 };
+            player2 = { sf::Vector2f{ 1680, 890 } , 40 };
+        }
+        else if (quitButton.getGlobalBounds().contains(mousePos))
+        {
+            window.close();
+        }
+    }
+}
+
+void GameManager::DrawResults(sf::RenderWindow& window, sf::RectangleShape& shape)
+{
+    window.clear();
+
+    shape.setFillColor({ 208, 247, 255, 255 });
+    window.draw(shape);
+
+    player1ScoreText.setPosition({ WINDOW_WIDTH / 4.2f, 200});
+    window.draw(player1ScoreText);
+    player2ScoreText.setPosition({ WINDOW_WIDTH / 4 * 2.5f , 200});
+    window.draw(player2ScoreText);
+    window.draw(playButton);
+    window.draw(quitButton);
+    window.draw(playText);
+    window.draw(quitText);
 
     window.display();
 }
