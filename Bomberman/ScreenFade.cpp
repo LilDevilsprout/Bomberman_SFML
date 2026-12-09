@@ -75,6 +75,7 @@ void ScreenFade::fadeIn(float duration, sf::Color color)
 	_fadeState = FadeState::FadeIn;
 }
 
+// possible avec un pointeur de fonction
 void ScreenFade::instantInToOut(sf::Color color)
 {
 	if (_fadeState == FadeState::FadeIn) return;

@@ -28,7 +28,7 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
         this->wallsList.push_back(std::move(wall));
     }
 
-    #pragma region Menu
+#pragma region Menu
 
     titleText.setString("Bomber Guys !");
     titleText.setPosition({ (WINDOW_WIDTH / 2) - 150 ,20 });
@@ -58,7 +58,7 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
     quitButton.setPosition({ (WINDOW_WIDTH / 2), (WINDOW_HEIGHT / 2) + (playButton.getSize().y * 2) });
     quitButton.setFillColor(sf::Color{255, 125, 125});
 
-    #pragma endregion
+#pragma endregion
 
 }
 
