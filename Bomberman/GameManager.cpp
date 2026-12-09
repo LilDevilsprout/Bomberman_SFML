@@ -151,6 +151,7 @@ void GameManager::Update(float deltaTime)
     player1.movingDir.y *= player1.speed;
 
     player1.DoCollision(wallsList);
+    player1.DoExplosionCollision(explosionList);
     player1.MovePlayer(player1.movingDir, deltaTime);
     player1.ClampPlayer({ WINDOW_WIDTH, WINDOW_HEIGHT });
 
@@ -192,6 +193,7 @@ void GameManager::Update(float deltaTime)
     player2.movingDir.y *= player2.speed;
 
     player2.DoCollision(wallsList);
+    player2.DoExplosionCollision(explosionList);
     player2.MovePlayer(player2.movingDir, deltaTime);
     player2.ClampPlayer({ WINDOW_WIDTH, WINDOW_HEIGHT });
 
@@ -201,7 +203,7 @@ void GameManager::Update(float deltaTime)
 
     //Bomb Manager : 
 
-    for(int i = 0 ;i < bombsList.size(); i++)
+    for(int i = 0 ; i < bombsList.size(); i++)
     {
         bombsList[i]->timer += deltaTime;
 
@@ -220,7 +222,6 @@ void GameManager::Update(float deltaTime)
     for (int j = 0; j < explosionList.size(); j++)
     {
         explosionList[j]->timer += deltaTime;
-        std::cout << explosionList[j]->timer << std::endl;
         if (explosionList[j]->timer >= explosionList[j]->timeUntilStopExplosion)
         {
             explosionList[j]->~Explosion();
@@ -228,6 +229,8 @@ void GameManager::Update(float deltaTime)
             explosionList.erase(explosionList.begin());
         }
     }
+
+
 }
 
 void GameManager::UpdateMenu(float deltaTime, sf::RenderWindow& window, float timer)

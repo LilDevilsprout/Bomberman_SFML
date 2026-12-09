@@ -2,6 +2,7 @@
 #include <iostream>
 #include <SFML/Graphics.hpp>
 #include "Wall.h"
+#include "Explosion.h"
 #include "Collision.h"
 
 class Player
@@ -16,6 +17,7 @@ class Player
 		void ClampPlayer(sf::Vector2f max);
 
 		void DoCollision(std::vector<std::unique_ptr<Wall>>& walls);
+		void DoExplosionCollision(std::vector<std::unique_ptr<Explosion>>& explosion);
 		void CheckCollision(enum Collision::CollisionSide side, float strength);
 
 		//sf::CircleShape Draw();
