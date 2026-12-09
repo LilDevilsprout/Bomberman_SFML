@@ -229,6 +229,8 @@ void GameManager::Results(float timer)
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space))
     {
         currentState = GameState::isPlaying;
+        player1 = { sf::Vector2f{ 195, 300 } , 40 };
+        player2 = { sf::Vector2f{ 1680, 890 } , 40 };
     }
 }
 
