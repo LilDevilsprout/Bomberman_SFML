@@ -1,8 +1,7 @@
 #include "GameManager.h"
 #include <SFML/Graphics.hpp>
 
-
-GameManager::GameManager(float timer, Player player1, Player player2, std::vector<std::unique_ptr<Wall>>& wallsList, float WINDOW_HEIGHT, float WINDOW_WIDTH)
+GameManager::GameManager(float timer, Player player1, Player player2, std::vector<std::unique_ptr<Wall>> &wallsList, float WINDOW_HEIGHT, float WINDOW_WIDTH) 
     : timer(timer), player1(player1), player2(player2), WINDOW_HEIGHT(WINDOW_HEIGHT), WINDOW_WIDTH(WINDOW_WIDTH), isPlaying(false)
 
 {
@@ -56,6 +55,11 @@ void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
         bomb->Draw(window);
     }
 
+    for (std::unique_ptr<Explosion>& explosion : explosionList)
+    {
+        explosion->Draw(window);
+    }
+
     player1.Draw(&window);
     player2.Draw(&window);
     window.display();
@@ -65,6 +69,7 @@ void GameManager::Update(float deltaTime)
 {
     timer -= deltaTime;
     player1.timer += deltaTime;
+    player2.timer += deltaTime;
 
     player1.movingDir = sf::Vector2f{ 0 , 0 };
 
@@ -122,9 +127,15 @@ void GameManager::Update(float deltaTime)
     {
         player2.movingDir.x = -1.f;
     }
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::M))
+    else if ((sf::Keyboard::isKeyPressed(sf::Keyboard::Key::M)) || (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Semicolon)))
     {
         player2.movingDir.x = 1.f;
+    }
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::P)  && (player2.timer > player2.timeUntilBomb))
+    {
+        std::unique_ptr<Bomb> bomb = std::make_unique<Bomb>(player2.GetPosition() , sf::Vector2f{ 20, 20 }, 20.f);
+        bombsList.push_back(std::move(bomb));
+        player2.timer = 0.f;
     }
 
     if (player2.movingDir.x != 0 && player2.movingDir.y != 0)
@@ -146,9 +157,38 @@ void GameManager::Update(float deltaTime)
 
     //Bomb Manager : 
 
-    for (std::unique_ptr<Bomb> &bomb : bombsList)
+    for(int i = 0 ;i < bombsList.size(); i++)
     {
-       bomb->timer += deltaTime;
+        bombsList[i]->timer += deltaTime;
+
+        if (bombsList[i]->timer >= bombsList[i]->timeUntilExplode)
+        {
+
+            std::unique_ptr<Explosion> explosion = std::make_unique<Explosion>(bombsList[i]->GetPosition() , sf::Vector2f{ 500, 50 },sf::Vector2f{ 50, 500 });
+            explosionList.push_back(std::move(explosion));
+
+            bombsList[i]->~Bomb();
+
+            bombsList.erase(bombsList.begin());
+            
+
+        }
+
+      
+
+    }
+
+    for (int j = 0; j < explosionList.size(); j++)
+    {
+        explosionList[j]->timer += deltaTime;
+        std::cout << explosionList[j]->timer << std::endl;
+        if (explosionList[j]->timer >= explosionList[j]->timeUntilStopExplosion)
+        {
+            explosionList[j]->~Explosion();
+
+            explosionList.erase(explosionList.begin());
+
+        }
     }
 }
 
