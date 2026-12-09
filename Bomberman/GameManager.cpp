@@ -151,7 +151,7 @@ void GameManager::Update(float deltaTime)
     player1.movingDir.y *= player1.speed;
 
     player1.DoCollision(wallsList);
-    // player1.DoExplosionCollision(explosionList);
+    player1.DoExplosionCollision(explosionList);
     player1.MovePlayer(player1.movingDir, deltaTime);
     player1.ClampPlayer({ WINDOW_WIDTH, WINDOW_HEIGHT });
 
@@ -193,7 +193,7 @@ void GameManager::Update(float deltaTime)
     player2.movingDir.y *= player2.speed;
 
     player2.DoCollision(wallsList);
-    // player2.DoExplosionCollision(explosionList);
+    player2.DoExplosionCollision(explosionList);
     player2.MovePlayer(player2.movingDir, deltaTime);
     player2.ClampPlayer({ WINDOW_WIDTH, WINDOW_HEIGHT });
 
@@ -230,9 +230,18 @@ void GameManager::Update(float deltaTime)
         }
     }
 
-    if (!player1.GetIsAlive() || !player2.GetIsAlive())
+    if (player1.GetIsAlive() == false)
     {
-        //continue here
+        player1.SetPosition(sf::Vector2f{ 195, 300 });
+        player2.SetPosition(sf::Vector2f{ 1680, 890 });
+        player2.score++;
+        
+
+    }else if(player2.GetIsAlive() == false)
+    {
+        player1.SetPosition(sf::Vector2f{ 195, 300 });
+        player2.SetPosition(sf::Vector2f{ 1680, 890 });
+        player1.score++;
     }
 
 
