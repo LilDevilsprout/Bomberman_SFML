@@ -8,9 +8,6 @@
     <ClCompile Include="GameManager.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Wall.cpp" />
-    <ClCompile Include="ScreenFlash.cpp" />
-    <ClCompile Include="FeedBackShakeValue.cpp" />
-    <ClCompile Include="VFXExplosion.cpp" />
     <ClCompile Include="ScreenFade.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -20,9 +17,6 @@
     <ClInclude Include="GameManager.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Wall.h" />
-    <ClInclude Include="ScreenFlash.h" />
-    <ClInclude Include="FeedBackShakeValue.h" />
-    <ClInclude Include="VFXExplosion.h" />
     <ClInclude Include="ScreenFade.h" />
   </ItemGroup>
 </Project>
