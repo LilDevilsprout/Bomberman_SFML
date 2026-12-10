@@ -17,73 +17,21 @@ int main()
     Player player1{ sf::Vector2f{ 195, 300 } , 40 };
     Player player2{ sf::Vector2f{ 1680, 890 } , 40 };
 
-#pragma region Wall creation
-
-    std::unique_ptr<Wall> wallSquare1 = std::make_unique<Wall>(sf::Vector2f{ 365, 400 }, sf::Vector2f{ 100, 100 });
-    std::unique_ptr<Wall> wallSquare2 = std::make_unique<Wall>(sf::Vector2f{ 365, 600 }, sf::Vector2f{ 100, 100 });
-    std::unique_ptr<Wall> wallSquare3 = std::make_unique<Wall>(sf::Vector2f{ 365, 800 }, sf::Vector2f{ 100, 100 });
-
-    std::unique_ptr<Wall> wallSquare4 = std::make_unique<Wall>(sf::Vector2f{ 565, 400 }, sf::Vector2f{ 100, 100 });
-    std::unique_ptr<Wall> wallSquare5 = std::make_unique<Wall>(sf::Vector2f{ 565, 600 }, sf::Vector2f{ 100, 100 });
-    std::unique_ptr<Wall> wallSquare6 = std::make_unique<Wall>(sf::Vector2f{ 565, 800 }, sf::Vector2f{ 100, 100 });
-
-    std::unique_ptr<Wall> wallSquare7 = std::make_unique<Wall>(sf::Vector2f{ 765, 400 }, sf::Vector2f{ 100, 100 });
-    std::unique_ptr<Wall> wallSquare8 = std::make_unique<Wall>(sf::Vector2f{ 765, 600 }, sf::Vector2f{ 100, 100 });
-    std::unique_ptr<Wall> wallSquare9 = std::make_unique<Wall>(sf::Vector2f{ 765, 800 }, sf::Vector2f{ 100, 100 });
-
-    std::unique_ptr<Wall> wallSquare10 = std::make_unique<Wall>(sf::Vector2f{ 965, 400 }, sf::Vector2f{ 100, 100 });
-    std::unique_ptr<Wall> wallSquare11 = std::make_unique<Wall>(sf::Vector2f{ 965, 600 }, sf::Vector2f{ 100, 100 });
-    std::unique_ptr<Wall> wallSquare12 = std::make_unique<Wall>(sf::Vector2f{ 965, 800 }, sf::Vector2f{ 100, 100 });
-
-    std::unique_ptr<Wall> wallSquare13 = std::make_unique<Wall>(sf::Vector2f{ 1165, 400 }, sf::Vector2f{ 100, 100 });
-    std::unique_ptr<Wall> wallSquare14 = std::make_unique<Wall>(sf::Vector2f{ 1165, 600 }, sf::Vector2f{ 100, 100 });
-    std::unique_ptr<Wall> wallSquare15 = std::make_unique<Wall>(sf::Vector2f{ 1165, 800 }, sf::Vector2f{ 100, 100 });
-
-    std::unique_ptr<Wall> wallSquare16 = std::make_unique<Wall>(sf::Vector2f{ 1365, 400 }, sf::Vector2f{ 100, 100 });
-    std::unique_ptr<Wall> wallSquare17 = std::make_unique<Wall>(sf::Vector2f{ 1365, 600 }, sf::Vector2f{ 100, 100 });
-    std::unique_ptr<Wall> wallSquare18 = std::make_unique<Wall>(sf::Vector2f{ 1365, 800 }, sf::Vector2f{ 100, 100 });
-
-    std::unique_ptr<Wall> wallSquare19 = std::make_unique<Wall>(sf::Vector2f{ 1565, 400 }, sf::Vector2f{ 100, 100 });
-    std::unique_ptr<Wall> wallSquare20 = std::make_unique<Wall>(sf::Vector2f{ 1565, 600 }, sf::Vector2f{ 100, 100 });
-    std::unique_ptr<Wall> wallSquare21 = std::make_unique<Wall>(sf::Vector2f{ 1565, 800 }, sf::Vector2f{ 100, 100 });
-
-    std::unique_ptr<Wall> wallBorderUp = std::make_unique<Wall>(sf::Vector2f{ 975, 200 }, sf::Vector2f{ 1600, 100 });
-    std::unique_ptr<Wall> wallBorderDown = std::make_unique<Wall>(sf::Vector2f{ 975, 1000 }, sf::Vector2f{ 1600, 100 });
-    std::unique_ptr<Wall> wallBorderLeft = std::make_unique<Wall>(sf::Vector2f{ 125, 600 }, sf::Vector2f{ 100, 900 });
-    std::unique_ptr<Wall> wallBorderRight = std::make_unique<Wall>(sf::Vector2f{ 1800, 600 }, sf::Vector2f{ 100, 900 });
-
-#pragma endregion
-
+#pragma region Walls creation
     std::vector<std::unique_ptr<Wall>> wallsList;
 
-#pragma region WallList push_back
+    for (int i = 0; i < 7; i++)
+    {
+        for (int j = 0; j < 3; j++)
+        {
+            wallsList.push_back(std::make_unique<Wall>(sf::Vector2f{ 365.f + (i*200.f), 400.f + (j*200.f) }, sf::Vector2f{ 100.f, 100.f }));
+        }
+    }
 
-    wallsList.push_back(std::move(wallBorderUp));
-    wallsList.push_back(std::move(wallBorderDown));
-    wallsList.push_back(std::move(wallBorderLeft));
-    wallsList.push_back(std::move(wallBorderRight));
-    wallsList.push_back(std::move(wallSquare1));
-    wallsList.push_back(std::move(wallSquare2));
-    wallsList.push_back(std::move(wallSquare3));
-    wallsList.push_back(std::move(wallSquare4));
-    wallsList.push_back(std::move(wallSquare5));
-    wallsList.push_back(std::move(wallSquare6));
-    wallsList.push_back(std::move(wallSquare7));
-    wallsList.push_back(std::move(wallSquare8));
-    wallsList.push_back(std::move(wallSquare9));
-    wallsList.push_back(std::move(wallSquare10));
-    wallsList.push_back(std::move(wallSquare11));
-    wallsList.push_back(std::move(wallSquare12));
-    wallsList.push_back(std::move(wallSquare13));
-    wallsList.push_back(std::move(wallSquare14));
-    wallsList.push_back(std::move(wallSquare15));
-    wallsList.push_back(std::move(wallSquare16));
-    wallsList.push_back(std::move(wallSquare17));
-    wallsList.push_back(std::move(wallSquare18));
-    wallsList.push_back(std::move(wallSquare19));
-    wallsList.push_back(std::move(wallSquare20));
-    wallsList.push_back(std::move(wallSquare21));
-
+    wallsList.push_back(std::make_unique<Wall>(sf::Vector2f{ 975, 200 }, sf::Vector2f{ 1600, 100 }));   //wall border up
+    wallsList.push_back(std::make_unique<Wall>(sf::Vector2f{ 975, 1000 }, sf::Vector2f{ 1600, 100 }));  //wall border down
+    wallsList.push_back(std::make_unique<Wall>(sf::Vector2f{ 125, 600 }, sf::Vector2f{ 100, 900 }));    //wall border left
+    wallsList.push_back(std::make_unique<Wall>(sf::Vector2f{ 1800, 600 }, sf::Vector2f{ 100, 900 }));   //wall border right
 #pragma endregion
 
     GameManager gameManager(120.f, player1, player2, wallsList, WINDOW_HEIGHT, WINDOW_WIDTH);
