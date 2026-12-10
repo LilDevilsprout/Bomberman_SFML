@@ -235,13 +235,37 @@ void GameManager::Update(float deltaTime)
         player1.SetPosition(sf::Vector2f{ 195, 300 });
         player2.SetPosition(sf::Vector2f{ 1680, 890 });
         player2.score++;
-        
+        player1.SetAlive(true);
+
+        for (int i = 0; i < bombsList.size(); i++)
+        {
+            bombsList[i]->~Bomb();
+            bombsList.clear();
+        }
+        for (int j = 0; j < explosionList.size(); j++)
+        {
+            explosionList[j]->~Explosion();
+            explosionList.clear();
+        }
 
     }else if(player2.GetIsAlive() == false)
     {
         player1.SetPosition(sf::Vector2f{ 195, 300 });
         player2.SetPosition(sf::Vector2f{ 1680, 890 });
         player1.score++;
+        player2.SetAlive(true);
+
+        for (int i = 0; i < bombsList.size(); i++)
+        {
+            bombsList[i]->~Bomb();
+            bombsList.clear();
+        }
+
+        for (int j = 0; j < explosionList.size(); j++)
+        {
+            explosionList[j]->~Explosion();
+            explosionList.clear();
+        }
     }
 
 
