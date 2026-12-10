@@ -63,7 +63,7 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
 
     scorePath = "score.txt";
 
-    bestScoreText.setPosition({ (WINDOW_WIDTH / 3) * 2.2f, 450 });
+    bestScoreText.setPosition({ (WINDOW_WIDTH / 3) * 2.2f, 439 });
     bestScoreText.setStyle(sf::Text::Bold);
     bestScoreText.setCharacterSize(50);
     bestScoreText.setFillColor(sf::Color::Black);
