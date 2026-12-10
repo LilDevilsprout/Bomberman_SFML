@@ -252,8 +252,8 @@ void GameManager::UpdateMenu(float deltaTime, sf::RenderWindow& window, float ti
     ScreenFade::update(deltaTime);
 
     this->timer = timer;
-    player1.score = 0.f;
-    player2.score = 0.f;
+    player1.score = 0;
+    player2.score = 0;
 
     sf::Vector2f mousePos = sf::Vector2f(sf::Mouse::getPosition(window));
 
@@ -295,8 +295,8 @@ void GameManager::DrawMenu(sf::RenderWindow& window, sf::RectangleShape& shape)
 void GameManager::Results(sf::RenderWindow& window, float timer)
 {
     this->timer = timer;
-    player1.score = 0.f;
-    player2.score = 0.f;
+    player1.score = 0;
+    player2.score = 0;
 
     sf::Vector2f mousePos = sf::Vector2f(sf::Mouse::getPosition(window));
 
