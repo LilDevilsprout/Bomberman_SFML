@@ -1,14 +1,15 @@
 #include "Explosion.h"
 
 Explosion::Explosion()
-	:position({ 150.f , 150.f }), timer(0.f), timeUntilStopExplosion(1.5f), size({40, 40})
+	:position({ 150.f , 150.f }), timer(0.f), timeUntilStopExplosion(1.5f), size({40, 40}), sizeLimite(500.f)/*, wallsList(wallsList)*/
 {
 	std::cout << "A Explosion has been created" << std::endl;
 }
 
-Explosion::Explosion(sf::Vector2f position, sf::Vector2f size, sf::Vector2f size2)
-	:position(position), timer(0.f), timeUntilStopExplosion(1.5f), size(size), size2(size2)
+Explosion::Explosion(sf::Vector2f position, sf::Vector2f size, sf::Vector2f size2/*, std::vector<std::unique_ptr<Wall>> &wallsList)*/)
+	:position(position), timer(0.f), timeUntilStopExplosion(1.5f), size(size), size2(size2), sizeLimite(500.f)/*, wallsList(wallsList)*/
 {
+
 	std::cout << "A Explosion has been created at " << position.x << " , " << position.y << std::endl;
 }
 
@@ -17,13 +18,98 @@ Explosion::~Explosion()
 	std::cout << "A Explosion has been destroyed" << std::endl;
 }
 
+#pragma region TouchWallChecks
+
+bool Explosion::IsTouchingWallRight(std::vector<std::unique_ptr<Wall>> &wallsList)
+{
+	bool result = false;
+	for (int i = 0; i < wallsList.size(); i++)
+	{
+		if (((position.x + (size.x/2)) > (wallsList[i]->position.x - (wallsList[i]->size.x/2))) 
+		&& ((position.x + (size.x/2)) < (wallsList[i]->position.x + (wallsList[i]->size.x/2))) 
+		&& ((position.y + (size.y/2)) > (wallsList[i]->position.y - (wallsList[i]->size.y/2))) 
+		&& ((position.y + (size.y/2)) < (wallsList[i]->position.y + (wallsList[i]->size.y/2))))
+		{
+			result = true;
+		}
+
+	}
+	return result;
+}
+
+bool Explosion::IsTouchingWallLeft(std::vector<std::unique_ptr<Wall>> &wallsList)
+{
+	bool result = false;
+	for (int i = 0; i < wallsList.size(); i++)
+	{
+		if (((position.x - (size.x/2)) > (wallsList[i]->position.x - (wallsList[i]->size.x/2))) 
+		&& ((position.x - (size.x/2)) < (wallsList[i]->position.x + (wallsList[i]->size.x/2))) 
+		&& ((position.y - (size.y/2)) > (wallsList[i]->position.y - (wallsList[i]->size.y/2))) 
+		&& ((position.y - (size.y/2)) < (wallsList[i]->position.y + (wallsList[i]->size.y/2))))
+		{
+			result = true;
+		}
+
+	}
+	return result;
+}
+
+bool Explosion::IsTouchingWallUp(std::vector<std::unique_ptr<Wall>> &wallsList)
+{
+	bool result = false;
+	for (int i = 0; i < wallsList.size(); i++)
+	{
+		if (((position.x + (size2.x/2)) > (wallsList[i]->position.x - (wallsList[i]->size.x/2))) 
+		&& ((position.x + (size2.x/2)) < (wallsList[i]->position.x + (wallsList[i]->size.x/2))) 
+		&& ((position.y + (size2.y/2)) > (wallsList[i]->position.y - (wallsList[i]->size.y/2))) 
+		&& ((position.y + (size2.y/2)) < (wallsList[i]->position.y + (wallsList[i]->size.y/2))))
+		{
+			result = true;
+		}
+
+	}
+	return result;
+}
+
+bool Explosion::IsTouchingWallDown(std::vector<std::unique_ptr<Wall>> &wallsList)
+{
+	bool result = false;
+	for (int i = 0; i < wallsList.size(); i++)
+	{
+		if (((position.x - (size2.x/2)) > (wallsList[i]->position.x - (wallsList[i]->size.x/2))) 
+		&& ((position.x - (size2.x/2)) < (wallsList[i]->position.x + (wallsList[i]->size.x/2))) 
+		&& ((position.y - (size2.y/2)) > (wallsList[i]->position.y - (wallsList[i]->size.y/2))) 
+		&& ((position.y - (size2.y/2)) < (wallsList[i]->position.y + (wallsList[i]->size.y/2))))
+		{
+			result = true;
+		}
+
+	}
+	return result;
+}
+#pragma endregion
+
 sf::Vector2f Explosion::GetPosition()
 {
 	return position;
 }
 
-void Explosion::Draw(sf::RenderWindow& window)
+void Explosion::Draw(sf::RenderWindow& window, std::vector<std::unique_ptr<Wall>> &wallsList)
 {
+	for(int i = 0; i<sizeLimite ; i++)
+	{
+		if (size.x <= sizeLimite && IsTouchingWallRight(wallsList) == false && IsTouchingWallRight(wallsList) == false)
+		{
+			size.x += 1.f;
+		}
+		if(size2.y <= sizeLimite&& IsTouchingWallUp(wallsList) == false && IsTouchingWallDown(wallsList) == false)
+		{
+			size2.y += 1.f;
+		}
+		std::cout << size.x << "," << size.y << std::endl;
+		std::cout << i << std::endl;
+	}
+
 	sf::RectangleShape shape;
 	shape.setOrigin(size);
 	shape.setPosition(position + size/2.f);
