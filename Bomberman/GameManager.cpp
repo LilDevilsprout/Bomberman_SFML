@@ -235,13 +235,37 @@ void GameManager::Update(float deltaTime)
         player1.SetPosition(sf::Vector2f{ 195, 300 });
         player2.SetPosition(sf::Vector2f{ 1680, 890 });
         player2.score++;
-        
+        player1.SetAlive(true);
+
+        for (int i = 0; i < bombsList.size(); i++)
+        {
+            bombsList[i]->~Bomb();
+            bombsList.clear();
+        }
+        for (int j = 0; j < explosionList.size(); j++)
+        {
+            explosionList[j]->~Explosion();
+            explosionList.clear();
+        }
 
     }else if(player2.GetIsAlive() == false)
     {
         player1.SetPosition(sf::Vector2f{ 195, 300 });
         player2.SetPosition(sf::Vector2f{ 1680, 890 });
         player1.score++;
+        player2.SetAlive(true);
+
+        for (int i = 0; i < bombsList.size(); i++)
+        {
+            bombsList[i]->~Bomb();
+            bombsList.clear();
+        }
+
+        for (int j = 0; j < explosionList.size(); j++)
+        {
+            explosionList[j]->~Explosion();
+            explosionList.clear();
+        }
     }
 
 
@@ -252,8 +276,8 @@ void GameManager::UpdateMenu(float deltaTime, sf::RenderWindow& window, float ti
     ScreenFade::update(deltaTime);
 
     this->timer = timer;
-    player1.score = 0.f;
-    player2.score = 0.f;
+    player1.score = 0;
+    player2.score = 0;
 
     sf::Vector2f mousePos = sf::Vector2f(sf::Mouse::getPosition(window));
 
@@ -295,8 +319,8 @@ void GameManager::DrawMenu(sf::RenderWindow& window, sf::RectangleShape& shape)
 void GameManager::Results(sf::RenderWindow& window, float timer)
 {
     this->timer = timer;
-    player1.score = 0.f;
-    player2.score = 0.f;
+    player1.score = 0;
+    player2.score = 0;
 
     sf::Vector2f mousePos = sf::Vector2f(sf::Mouse::getPosition(window));
 
