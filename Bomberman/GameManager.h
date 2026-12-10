@@ -6,6 +6,7 @@
 #include "Explosion.h"
 #include "Wall.h"
 #include "ScreenFade.h"
+#include "FilesManager.h"
 
 enum class GameState
 {
