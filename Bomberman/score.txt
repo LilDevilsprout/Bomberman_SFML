@@ -1,0 +1,5 @@
+Player 1 : 2
+Player 2 : 1
+Player 1 : 1
+Player 2 : 1
+Égalité

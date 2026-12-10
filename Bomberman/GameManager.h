@@ -46,6 +46,9 @@ class GameManager
 		Player player2;
 		Bomb bomb;
 		Explosion explosion;
+		FilesManager filesManager;
+		std::string scorePath;
+		sf::Text bestScoreText = sf::Text(font, "");
 		float WINDOW_HEIGHT;
 		float WINDOW_WIDTH;
 };
