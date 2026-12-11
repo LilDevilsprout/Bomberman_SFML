@@ -17,6 +17,7 @@ class Collision
 		};
 
 		static float sdRoundBox(sf::Vector2f center, sf::Vector2f size, float rayon);
+		static float sdRoundBoxExplo(sf::Vector2f center, sf::Vector2f size, float rayon);
 		static CollisionSide checkCircleRectCollision(const sf::CircleShape& circle, const sf::RectangleShape& rect, sf::CircleShape* debug = nullptr);
 };
 
