@@ -113,34 +113,8 @@ int main()
             default:
                 break;
         }
-
-        // if (gameManager.currentState == GameState::isPlaying) // Is playing
-        // {
-        //     // Update
-        //     gameManager.Update(deltaTime);
-        //     
-        //     // Draw
-        //     window.clear();
-        //     gameManager.Draw(window, shape);
-        // }
-        // else if (gameManager.currentState == GameState::onMenu)// Is in the menu
-        // {
-        //     // Update
-        //     gameManager.UpdateMenu(deltaTime, window, 5.f);
-        // 
-        //     // Draw
-        //     window.clear();
-        //     gameManager.DrawMenu(window, shape);
-        // }
-        // else if (gameManager.currentState == GameState::onResult)
-        // {
-        //     // Update
-        //     gameManager.Results(window, 120.f);
-        // 
-        //     // Draw
-        //     window.clear();
-        //     gameManager.DrawResults(window, shape);
-        // }
+        
+        //Test 
         
         // Destroy
     }

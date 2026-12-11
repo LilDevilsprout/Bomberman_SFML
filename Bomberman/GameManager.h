@@ -7,6 +7,7 @@
 #include "Wall.h"
 #include "ScreenFade.h"
 #include "FilesManager.h"
+#include "SoundManager.h"
 
 enum class GameState
 {
@@ -50,6 +51,8 @@ class GameManager
 		Bomb bomb;
 		Explosion explosion;
 		FilesManager filesManager;
+		SoundManager soundManager;
+		sf::SoundBuffer playerDeathSound;
 		std::string scorePath;
 		sf::Text bestScoreText = sf::Text(font, "");
 		std::string strName;

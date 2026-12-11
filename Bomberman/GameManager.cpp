@@ -61,6 +61,8 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
 
 #pragma endregion
 
+#pragma region Result
+
     scorePath = "score.txt";
 
     bestScoreText.setPosition({ (WINDOW_WIDTH / 3) * 2.2f, 439 });
@@ -75,6 +77,15 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
 
     timerBackspace = 0.f;
     cooldownBackspace = 0.3f;
+
+#pragma endregion
+
+#pragma region Sound
+
+    playerDeathSound.loadFromFile("JellyWobble.wav");
+
+#pragma endregion
+
 }
 
 void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
@@ -115,6 +126,8 @@ void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
 
 void GameManager::Update(float deltaTime)
 {
+    sf::Sound sound(playerDeathSound);
+
     timer -= deltaTime;
     if (timer <= 0.f)
     {
@@ -148,6 +161,8 @@ void GameManager::Update(float deltaTime)
         }
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::E) && (player1.timer > player1.timeUntilBomb))
         {
+            sound.play();
+
             std::unique_ptr<Bomb> bomb = std::make_unique<Bomb>(player1.GetPosition() , sf::Vector2f{ 20, 20 }, 20.f);
             bombsList.push_back(std::move(bomb));
             player1.timer = 0.f;
@@ -173,28 +188,34 @@ void GameManager::Update(float deltaTime)
 
     player2.movingDir = sf::Vector2f{ 0 , 0 };
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::O))
+    if (ScreenFade::_isFinished)
     {
-        player2.movingDir.y = -1.f;
-    }
-    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::L))
-    {
-        player2.movingDir.y = 1.f;
-    }
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::O))
+        {
+            player2.movingDir.y = -1.f;
+        }
+        else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::L))
+        {
+            player2.movingDir.y = 1.f;
+        }
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::K))
-    {
-        player2.movingDir.x = -1.f;
-    }
-    else if ((sf::Keyboard::isKeyPressed(sf::Keyboard::Key::M)) || (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Semicolon)))
-    {
-        player2.movingDir.x = 1.f;
-    }
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::K))
+        {
+            player2.movingDir.x = -1.f;
+        }
+        else if ((sf::Keyboard::isKeyPressed(sf::Keyboard::Key::M)) || (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Semicolon)))
+        {
+            player2.movingDir.x = 1.f;
+        }
+
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::P)  && (player2.timer > player2.timeUntilBomb))
-    {
-        std::unique_ptr<Bomb> bomb = std::make_unique<Bomb>(player2.GetPosition() , sf::Vector2f{ 20, 20 }, 20.f);
-        bombsList.push_back(std::move(bomb));
-        player2.timer = 0.f;
+        {
+            //soundManager.PlaySound("Blip.wav");
+
+            std::unique_ptr<Bomb> bomb = std::make_unique<Bomb>(player2.GetPosition() , sf::Vector2f{ 20, 20 }, 20.f);
+            bombsList.push_back(std::move(bomb));
+            player2.timer = 0.f;
+        }
     }
 
     if (player2.movingDir.x != 0 && player2.movingDir.y != 0)
@@ -223,9 +244,10 @@ void GameManager::Update(float deltaTime)
 
         if (bombsList[i]->timer >= bombsList[i]->timeUntilExplode)
         {
-
             std::unique_ptr<Explosion> explosion = std::make_unique<Explosion>(bombsList[i]->GetPosition() , sf::Vector2f{ 1, 50 },sf::Vector2f{ 50, 1 });
             explosionList.push_back(std::move(explosion));
+
+            //soundManager.PlaySound("Grenade.wav");
 
             bombsList[i]->~Bomb();
 
@@ -246,6 +268,8 @@ void GameManager::Update(float deltaTime)
 
     if (player1.GetIsAlive() == false)
     {
+        //soundManager.PlaySound("JellyWobble.wav");
+
         player1.SetPosition(sf::Vector2f{ 195, 300 });
         player2.SetPosition(sf::Vector2f{ 1680, 890 });
         player2.score++;
@@ -264,6 +288,8 @@ void GameManager::Update(float deltaTime)
 
     }else if(player2.GetIsAlive() == false)
     {
+        //soundManager.PlaySound("JellyWobble.wav");
+
         player1.SetPosition(sf::Vector2f{ 195, 300 });
         player2.SetPosition(sf::Vector2f{ 1680, 890 });
         player1.score++;
