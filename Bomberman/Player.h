@@ -9,7 +9,7 @@ class Player
 {
 	public:
 		Player();
-		Player(sf::Vector2f position, float radius);
+		Player(sf::Vector2f position, float radius, sf::Color);
 		~Player();
 
 		sf::Vector2f GetPosition();

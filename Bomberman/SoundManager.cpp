@@ -1,25 +1,31 @@
 #include "SoundManager.h"
 
-SoundManager::SoundManager()
-{
+using namespace sf;
+
+// Constructor
+SoundManager::SoundManager() {
+    if (bufferDeath.loadFromFile("JellyWobble.wav")) {
+        soundDeath->setBuffer(bufferDeath);
+    }
+    if (bufferBomb.loadFromFile("Blip.wav")) {
+        soundBomb->setBuffer(bufferBomb);
+    }
+    if (bufferExplosion.loadFromFile("Grenade.wav")) {
+        soundExplosion->setBuffer(bufferExplosion);
+    }
 }
 
-SoundManager::~SoundManager()
+void SoundManager::Death()
 {
+    soundDeath->play();
 }
 
-void SoundManager::PlaySound(std::string path)
+void SoundManager::BombPlanted()
 {
-    sf::SoundBuffer soundBuffer;
-    soundBuffer.loadFromFile(path);
-    sf::Sound sound(soundBuffer);
-    sound.play();
+    soundBomb->play();
 }
 
-void SoundManager::PlayMusic(std::string path, bool isLooping)
+void SoundManager::Explosion()
 {
-    sf::Music music;
-    music.openFromFile(path);
-    music.setLooping(isLooping);
-    music.play();
+    soundExplosion->play();
 }

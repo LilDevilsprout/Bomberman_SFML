@@ -14,8 +14,8 @@
 
 int main()
 {
-    Player player1{ sf::Vector2f{ 195, 300 } , 40 };
-    Player player2{ sf::Vector2f{ 1680, 890 } , 40 };
+    Player player1{ sf::Vector2f{ 195, 300 } , 40 , sf::Color::Blue};
+    Player player2{ sf::Vector2f{ 1680, 890 } , 40 , sf::Color::Magenta};
 
 #pragma region Walls creation
     std::vector<std::unique_ptr<Wall>> wallsList;

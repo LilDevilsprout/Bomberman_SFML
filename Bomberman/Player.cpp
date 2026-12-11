@@ -11,12 +11,12 @@ Player::Player()
 	std::cout << "Player has been created" << std::endl;
 }
 
-Player::Player(sf::Vector2f position, float radius)
+Player::Player(sf::Vector2f position, float radius, sf::Color color)
 	:position(position), isAlive(true), canDropBomb(true), timer(0.f), timeUntilBomb(1.5f), radius(radius), speed(500), score(0)
 {
 	thisShape.setOrigin({ radius, radius });
 	thisShape.setRadius(radius);
-	thisShape.setFillColor(sf::Color::Blue);
+	thisShape.setFillColor(color);
 	thisShape.setPosition(position);
 
 	std::cout << "Player has been created at " << position.x << " , " << position.y << std::endl;

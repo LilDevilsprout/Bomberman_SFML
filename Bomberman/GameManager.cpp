@@ -80,12 +80,6 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
 
 #pragma endregion
 
-#pragma region Sound
-
-    playerDeathSound.loadFromFile("JellyWobble.wav");
-
-#pragma endregion
-
 }
 
 void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
@@ -159,6 +153,8 @@ void GameManager::Update(float deltaTime)
         }
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::E) && (player1.timer > player1.timeUntilBomb))
         {
+            soundManager.BombPlanted();
+
             std::unique_ptr<Bomb> bomb = std::make_unique<Bomb>(player1.GetPosition() , sf::Vector2f{ 20, 20 }, 20.f);
             bombsList.push_back(std::move(bomb));
             player1.timer = 0.f;
@@ -206,7 +202,7 @@ void GameManager::Update(float deltaTime)
 
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::P)  && (player2.timer > player2.timeUntilBomb))
         {
-            //soundManager.PlaySound("Blip.wav");
+            soundManager.BombPlanted();
 
             std::unique_ptr<Bomb> bomb = std::make_unique<Bomb>(player2.GetPosition() , sf::Vector2f{ 20, 20 }, 20.f);
             bombsList.push_back(std::move(bomb));
@@ -244,7 +240,7 @@ void GameManager::Update(float deltaTime)
             std::unique_ptr<Explosion> explosion = std::make_unique<Explosion>(bombsList[i]->GetPosition() , sf::Vector2f{ 1.f, 50.f }, sf::Vector2f{ 50.f, 1.f }, sf::Vector2f{ -1.f, 50.f }, sf::Vector2f{ 50.f, -1.f });
             explosionList.push_back(std::move(explosion));
 
-            //soundManager.PlaySound("Grenade.wav");
+            soundManager.Explosion();
 
             bombsList[i]->~Bomb();
 
@@ -265,7 +261,7 @@ void GameManager::Update(float deltaTime)
 
     if (player1.GetIsAlive() == false)
     {
-        //soundManager.PlaySound("JellyWobble.wav");
+        soundManager.Death();
 
         player1.SetPosition(sf::Vector2f{ 195, 300 });
         player2.SetPosition(sf::Vector2f{ 1680, 890 });
@@ -285,7 +281,7 @@ void GameManager::Update(float deltaTime)
 
     }else if(player2.GetIsAlive() == false)
     {
-        //soundManager.PlaySound("JellyWobble.wav");
+        soundManager.Death();
 
         player1.SetPosition(sf::Vector2f{ 195, 300 });
         player2.SetPosition(sf::Vector2f{ 1680, 890 });
@@ -450,14 +446,27 @@ void GameManager::UpdateRename(float deltaTime, sf::Event::TextEntered& text)
         currentState = GameState::onResult;
     }
     newName.setString(strName);
-    std::cout << strName.size() << " : " << text.unicode << std::endl;
 }
 
 void GameManager::DrawRename(sf::RenderWindow& window, sf::RectangleShape& shape)
 {
+    sf::Text winner(font, "");
     window.clear();
     window.draw(shape);
-    // add text "Victorious one enter your name : " above
+    if (player1.score > player2.score)
+    {
+        winner.setString("Player 1 Won, enter your name :");
+    }
+    else
+    {
+        winner.setString("Player 2 Won, enter your name :");
+    }
+    winner.setPosition({ (WINDOW_WIDTH / 7), (WINDOW_HEIGHT / 5) });
+    winner.setStyle(sf::Text::Bold);
+    winner.setCharacterSize(100);
+    winner.setFillColor(sf::Color::Black);
+
+    window.draw(winner);
     window.draw(newName);
 
     window.display();

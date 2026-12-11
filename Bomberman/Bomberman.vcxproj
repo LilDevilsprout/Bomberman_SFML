@@ -153,6 +153,7 @@
     <ClCompile Include="GameManager.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="ScreenFade.cpp" />
+    <ClCompile Include="ScreenFlash.cpp" />
     <ClCompile Include="SoundManager.cpp" />
     <ClCompile Include="Wall.cpp" />
   </ItemGroup>
@@ -164,6 +165,7 @@
     <ClInclude Include="GameManager.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="ScreenFade.h" />
+    <ClInclude Include="ScreenFlash.h" />
     <ClInclude Include="SoundManager.h" />
     <ClInclude Include="Wall.h" />
   </ItemGroup>
