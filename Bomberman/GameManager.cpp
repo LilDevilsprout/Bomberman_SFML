@@ -415,7 +415,7 @@ void GameManager::Results(sf::RenderWindow& window, float timer)
         }
     }
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Enter))
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::R))
     {
         player1.SetPosition(sf::Vector2f{ 195, 300 });
         player2.SetPosition(sf::Vector2f{ 1680, 890 });
