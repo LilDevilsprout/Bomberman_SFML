@@ -6,6 +6,7 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
 
 {
     ScreenFade::init();
+    ScreenFlash::init();
 
     soundManager.Music();
 
@@ -123,6 +124,7 @@ void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
     player2.Draw(&window);
 
     ScreenFade::draw(window);
+    ScreenFlash::draw(window);
 
     window.display();
 }
@@ -138,6 +140,7 @@ void GameManager::Update(float deltaTime)
     player2.timer += deltaTime;
 
     ScreenFade::update(deltaTime);
+    ScreenFlash::update(deltaTime);
 
     player1.movingDir = sf::Vector2f{ 0 , 0 };
 
@@ -271,6 +274,7 @@ void GameManager::Update(float deltaTime)
     if (player1.GetIsAlive() == false)
     {
         soundManager.Death();
+        ScreenFlash::flashStart(0.5f, sf::Color::Red);
 
         player1.SetPosition(sf::Vector2f{ 195, 300 });
         player2.SetPosition(sf::Vector2f{ 1680, 890 });
@@ -291,6 +295,7 @@ void GameManager::Update(float deltaTime)
     }else if(player2.GetIsAlive() == false)
     {
         soundManager.Death();
+        ScreenFlash::flashStart(0.5f, sf::Color::Red);
 
         player1.SetPosition(sf::Vector2f{ 195, 300 });
         player2.SetPosition(sf::Vector2f{ 1680, 890 });
