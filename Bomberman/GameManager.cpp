@@ -404,6 +404,8 @@ void GameManager::DrawResults(sf::RenderWindow& window, sf::RectangleShape& shap
     window.draw(bestScoreText);
     window.draw(playButton);
     window.draw(quitButton);
+    playText.setString("Replay");
+    playText.setPosition({ (WINDOW_WIDTH / 2) - 80, (WINDOW_HEIGHT / 2) - 30 });
     window.draw(playText);
     window.draw(quitText);
 
