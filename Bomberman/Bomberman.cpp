@@ -34,7 +34,7 @@ int main()
     wallsList.push_back(std::make_unique<Wall>(sf::Vector2f{ 1800, 600 }, sf::Vector2f{ 100, 900 }));   //wall border right
 #pragma endregion
 
-    GameManager gameManager(120.f, player1, player2, wallsList, WINDOW_HEIGHT, WINDOW_WIDTH);
+    GameManager gameManager(121.f, player1, player2, wallsList, WINDOW_HEIGHT, WINDOW_WIDTH);
 
     sf::RectangleShape playButton(sf::Vector2f{ 300, 150 });
     playButton.setOrigin({ (playButton.getSize().x / 2), (playButton.getSize().x / 2) });
@@ -86,7 +86,7 @@ int main()
 
             case GameState::onMenu:
                 // Update
-                gameManager.UpdateMenu(deltaTime, window, 10.f);
+                gameManager.UpdateMenu(deltaTime, window, 121.f);
 
                 // Draw
                 window.clear();
@@ -95,7 +95,7 @@ int main()
 
             case GameState::onResult:
                 // Update
-                gameManager.Results(window, 120.f);
+                gameManager.Results(window, 121.f);
 
                 // Draw
                 window.clear();

@@ -2,7 +2,7 @@
 
 
 GameManager::GameManager(float timer, Player player1, Player player2, std::vector<std::unique_ptr<Wall>> &wallsList, float WINDOW_HEIGHT, float WINDOW_WIDTH) 
-    : timer(timer), player1(player1), player2(player2), WINDOW_HEIGHT(WINDOW_HEIGHT), WINDOW_WIDTH(WINDOW_WIDTH), currentState(GameState::onMenu)
+    : timer(timer), player1(player1), player2(player2), WINDOW_HEIGHT(WINDOW_HEIGHT), WINDOW_WIDTH(WINDOW_WIDTH), currentState(GameState::onMenu), positions({ sf::Vector2f{ 195, 300 }, sf::Vector2f{ 1680, 300 }, sf::Vector2f{ 195, 890 }, sf::Vector2f{ 1680, 890 } })
 
 {
     ScreenFade::init();
@@ -282,8 +282,7 @@ void GameManager::Update(float deltaTime)
         soundManager.Death();
         ScreenFlash::flashStart(0.5f, sf::Color::Red);
 
-        player1.SetPosition(sf::Vector2f{ 195, 300 });
-        player2.SetPosition(sf::Vector2f{ 1680, 890 });
+        RespawnPlayerAtRandomPos(player1, player2);
         player2.score++;
         player1.SetAlive(true);
 
@@ -303,8 +302,7 @@ void GameManager::Update(float deltaTime)
         soundManager.Death();
         ScreenFlash::flashStart(0.5f, sf::Color::Red);
 
-        player1.SetPosition(sf::Vector2f{ 195, 300 });
-        player2.SetPosition(sf::Vector2f{ 1680, 890 });
+        RespawnPlayerAtRandomPos(player2, player1);
         player1.score++;
         player2.SetAlive(true);
 
@@ -491,4 +489,21 @@ void GameManager::DrawRename(sf::RenderWindow& window, sf::RectangleShape& shape
     window.draw(newName);
 
     window.display();
+}
+
+void GameManager::RespawnPlayerAtRandomPos(Player& dead, Player& alive)
+{
+    float maxDistance = 0;
+    sf::Vector2f respawnPos = sf::Vector2f{ 0,0 };
+
+    for (sf::Vector2f pos : positions)
+    {
+        float distanceSqrd = ((pos.x - alive.GetPosition().x) * (pos.x - alive.GetPosition().x)) + ((pos.y - alive.GetPosition().y) * (pos.y - alive.GetPosition().y));
+        if (distanceSqrd > maxDistance)
+        {
+            maxDistance = distanceSqrd;
+            respawnPos = pos;
+        }
+    }
+    dead.SetPosition(respawnPos);
 }

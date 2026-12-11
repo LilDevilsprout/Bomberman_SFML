@@ -30,6 +30,7 @@ class GameManager
 		void DrawResults(sf::RenderWindow& window, sf::RectangleShape& shape);
 		void UpdateRename(float deltaTime, sf::Event::TextEntered& text);
 		void DrawRename(sf::RenderWindow& window, sf::RectangleShape& shape);
+		void RespawnPlayerAtRandomPos(Player& dead, Player& alive);
 		GameState currentState;
 		
 	private:
@@ -38,6 +39,7 @@ class GameManager
 		std::vector<Player> playersList;
 		std::vector<std::unique_ptr<Bomb>> bombsList;
 		std::vector<std::unique_ptr<Explosion>> explosionList;
+		std::vector<sf::Vector2f> positions;
 		sf::Font font;
 		sf::Font Titlefont;
 		sf::Text timerText = sf::Text (font, "");
