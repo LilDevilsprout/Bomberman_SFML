@@ -12,7 +12,8 @@ enum class GameState
 {
 	onMenu,
 	isPlaying,
-	onResult
+	onRename,
+	onResult,
 };
 
 class GameManager
@@ -25,6 +26,8 @@ class GameManager
 		void Results(sf::RenderWindow& window, float timer);
 		void DrawMenu(sf::RenderWindow& window, sf::RectangleShape& shape);
 		void DrawResults(sf::RenderWindow& window, sf::RectangleShape& shape);
+		void UpdateRename(float deltaTime, sf::Event::TextEntered& text);
+		void DrawRename(sf::RenderWindow& window, sf::RectangleShape& shape);
 		GameState currentState;
 		
 	private:
@@ -49,6 +52,10 @@ class GameManager
 		FilesManager filesManager;
 		std::string scorePath;
 		sf::Text bestScoreText = sf::Text(font, "");
+		std::string strName;
+		sf::Text newName = sf::Text(font, "");
+		float timerBackspace;
+		float cooldownBackspace;
 		float WINDOW_HEIGHT;
 		float WINDOW_WIDTH;
 };

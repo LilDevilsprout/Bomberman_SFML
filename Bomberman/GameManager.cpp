@@ -67,6 +67,14 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
     bestScoreText.setStyle(sf::Text::Bold);
     bestScoreText.setCharacterSize(50);
     bestScoreText.setFillColor(sf::Color::Black);
+
+    newName.setPosition({ WINDOW_WIDTH / 2 - 170, WINDOW_HEIGHT / 2 - 150 });
+    newName.setStyle(sf::Text::Bold);
+    newName.setCharacterSize(200);
+    newName.setFillColor(sf::Color::Black);
+
+    timerBackspace = 0.f;
+    cooldownBackspace = 0.3f;
 }
 
 void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
@@ -110,25 +118,7 @@ void GameManager::Update(float deltaTime)
     timer -= deltaTime;
     if (timer <= 0.f)
     {
-        std::string result;
-        if (player1.score > player2.score)
-        {
-            result = "Player 1 : " + std::to_string(player1.score);
-        }
-        else if (player2.score > player1.score)
-        {
-            result = "Player 2 : " + std::to_string(player2.score);
-        }
-        else
-        {
-            result = "Égalité";
-        }
-
-        filesManager.InputFile(scorePath, result);
-        filesManager.SortFile(scorePath);
-        bestScoreText.setString("Best Scores : \n" + filesManager.GetStringFile(scorePath));
-
-        currentState = GameState::onResult;
+        currentState = GameState::onRename;
     }
     player1.timer += deltaTime;
     player2.timer += deltaTime;
@@ -348,12 +338,26 @@ void GameManager::Results(sf::RenderWindow& window, float timer)
 
     if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
     {
-        if (playButton.getGlobalBounds().contains(mousePos))
+        if (playButton.getGlobalBounds().contains(mousePos)) // reset player pos and bombs
         {
             player1.SetPosition(sf::Vector2f{ 195, 300 });
             player2.SetPosition(sf::Vector2f{ 1680, 890 });
             player1.score = 0;
             player2.score = 0;
+            player1.SetAlive(true);
+            player2.SetAlive(true);
+
+            for (int i = 0; i < bombsList.size(); i++)
+            {
+                bombsList[i]->~Bomb();
+                bombsList.clear();
+            }
+            for (int j = 0; j < explosionList.size(); j++)
+            {
+                explosionList[j]->~Explosion();
+                explosionList.clear();
+            }
+
             currentState = GameState::isPlaying;
         }
         else if (quitButton.getGlobalBounds().contains(mousePos))
@@ -379,6 +383,57 @@ void GameManager::DrawResults(sf::RenderWindow& window, sf::RectangleShape& shap
     window.draw(quitButton);
     window.draw(playText);
     window.draw(quitText);
+
+    window.display();
+}
+
+void GameManager::UpdateRename(float deltaTime, sf::Event::TextEntered& text)
+{
+    if (player1.score == player2.score)
+    {
+        std::string result = "Tie at " + std::to_string(player1.score);
+        filesManager.InputFile(scorePath, result);
+        filesManager.SortFile(scorePath);
+        bestScoreText.setString("Best Scores : \n" + filesManager.GetStringFile(scorePath));
+    
+        currentState = GameState::onResult;
+    }
+
+    timerBackspace += deltaTime;
+
+    if ((text.unicode < 128) && (text.unicode > 33) && (strName.size() < 3)) // wtf, use && instead of && ???
+    {
+        strName += static_cast<char32_t>(text.unicode);
+    }
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Backspace))
+    {
+        if (!strName.empty() && timerBackspace >= cooldownBackspace)
+        {
+            strName.pop_back();
+            timerBackspace = 0.f;
+        }
+    }
+    else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Enter))
+    {
+        std::string result = newName.getString().toAnsiString() + " : " + std::to_string(std::max(player1.score, player2.score));
+        filesManager.InputFile(scorePath, result);
+        filesManager.SortFile(scorePath);
+        bestScoreText.setString("Best Scores : \n" + filesManager.GetStringFile(scorePath));
+        strName = "";
+
+        currentState = GameState::onResult;
+    }
+    newName.setString(strName);
+    std::cout << strName.size() << " : " << text.unicode << std::endl;
+}
+
+void GameManager::DrawRename(sf::RenderWindow& window, sf::RectangleShape& shape)
+{
+    window.clear();
+    window.draw(shape);
+    // add text "Victorious one enter your name : " above
+    window.draw(newName);
 
     window.display();
 }
