@@ -61,6 +61,12 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
 
 #pragma endregion
 
+    scorePath = "score.txt";
+
+    bestScoreText.setPosition({ (WINDOW_WIDTH / 3) * 2.2f, 439 });
+    bestScoreText.setStyle(sf::Text::Bold);
+    bestScoreText.setCharacterSize(50);
+    bestScoreText.setFillColor(sf::Color::Black);
 }
 
 void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
@@ -104,6 +110,24 @@ void GameManager::Update(float deltaTime)
     timer -= deltaTime;
     if (timer <= 0.f)
     {
+        std::string result;
+        if (player1.score > player2.score)
+        {
+            result = "Player 1 : " + std::to_string(player1.score);
+        }
+        else if (player2.score > player1.score)
+        {
+            result = "Player 2 : " + std::to_string(player2.score);
+        }
+        else
+        {
+            result = "Égalité";
+        }
+
+        filesManager.InputFile(scorePath, result);
+        filesManager.SortFile(scorePath);
+        bestScoreText.setString("Best Scores : \n" + filesManager.GetStringFile(scorePath));
+
         currentState = GameState::onResult;
     }
     player1.timer += deltaTime;
@@ -319,9 +343,7 @@ void GameManager::DrawMenu(sf::RenderWindow& window, sf::RectangleShape& shape)
 void GameManager::Results(sf::RenderWindow& window, float timer)
 {
     this->timer = timer;
-    player1.score = 0;
-    player2.score = 0;
-
+    
     sf::Vector2f mousePos = sf::Vector2f(sf::Mouse::getPosition(window));
 
     if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
@@ -330,6 +352,8 @@ void GameManager::Results(sf::RenderWindow& window, float timer)
         {
             player1.SetPosition(sf::Vector2f{ 195, 300 });
             player2.SetPosition(sf::Vector2f{ 1680, 890 });
+            player1.score = 0;
+            player2.score = 0;
             currentState = GameState::isPlaying;
         }
         else if (quitButton.getGlobalBounds().contains(mousePos))
@@ -350,6 +374,7 @@ void GameManager::DrawResults(sf::RenderWindow& window, sf::RectangleShape& shap
     window.draw(player1ScoreText);
     player2ScoreText.setPosition({ WINDOW_WIDTH / 4 * 2.5f , 200});
     window.draw(player2ScoreText);
+    window.draw(bestScoreText);
     window.draw(playButton);
     window.draw(quitButton);
     window.draw(playText);
