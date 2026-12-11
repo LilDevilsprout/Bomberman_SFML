@@ -150,8 +150,4 @@ void Explosion::Draw(sf::RenderWindow& window, std::vector<std::unique_ptr<Wall>
 	shape4.setFillColor({222,70,0,255});
 	shape4.setSize(size4);
 	window.draw(shape4);
-	
-	std::cout << size2.x << "," << size2.y << std::endl;
-	
-	std::cout << IsTouchingWallUp(wallsList) << std::endl;
 }

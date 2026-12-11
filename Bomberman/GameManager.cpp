@@ -7,9 +7,10 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
 {
     ScreenFade::init();
 
-    font.openFromFile("arial.ttf");
+    font.openFromFile("pixel.ttf");
+    Titlefont.openFromFile("pixelmania.ttf");
 
-    timerText.setPosition({ (WINDOW_WIDTH / 2) - 25 ,5 });
+    timerText.setPosition({ (WINDOW_WIDTH / 2) - 25 ,20 });
     timerText.setStyle(sf::Text::Bold);
     timerText.setCharacterSize(50);
     timerText.setFillColor(sf::Color::Black);
@@ -31,14 +32,14 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
 
 #pragma region Menu
 
-    titleText.setString("Bomber Guys !");
-    titleText.setPosition({ (WINDOW_WIDTH / 2) - 150 ,20 });
+    titleText.setString("BOMBER GUYS");
+    titleText.setPosition({ (WINDOW_WIDTH / 2) - 620, 120 });
     titleText.setStyle(sf::Text::Bold);
-    titleText.setCharacterSize(50);
+    titleText.setCharacterSize(80);
     titleText.setFillColor(sf::Color::Black);
 
     playText.setString("Play");
-    playText.setPosition({ (WINDOW_WIDTH / 2) - 60, (WINDOW_HEIGHT / 2) - 30});
+    playText.setPosition({ (WINDOW_WIDTH / 2) - 90, (WINDOW_HEIGHT / 2) - 30});
     playText.setStyle(sf::Text::Bold);
     playText.setCharacterSize(50);
     playText.setFillColor(sf::Color::Black);
@@ -49,7 +50,7 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
     playButton.setFillColor(sf::Color{ 125, 255, 125 });
 
     quitText.setString("Quit");
-    quitText.setPosition({ (WINDOW_WIDTH / 2) - 60, (WINDOW_HEIGHT / 2) + (playButton.getSize().y * 2) - 30 });
+    quitText.setPosition({ (WINDOW_WIDTH / 2) - 80, (WINDOW_HEIGHT / 2) + (playButton.getSize().y * 2) - 30 });
     quitText.setStyle(sf::Text::Bold);
     quitText.setCharacterSize(50);
     quitText.setFillColor(sf::Color::Black);
@@ -59,13 +60,19 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
     quitButton.setPosition({ (WINDOW_WIDTH / 2), (WINDOW_HEIGHT / 2) + (playButton.getSize().y * 2) });
     quitButton.setFillColor(sf::Color{255, 125, 125});
 
+    credits.setString("Made By : Korentin Goyer, Sara Astuti-Aucher, Rudy Ansel");
+    credits.setPosition({ (WINDOW_WIDTH / 2) - 340 ,300 });
+    credits.setFont(font);
+    credits.setCharacterSize(20);
+    credits.setFillColor({ 15,72,184,255 });
+
 #pragma endregion
 
 #pragma region Result
 
     scorePath = "score.txt";
 
-    bestScoreText.setPosition({ (WINDOW_WIDTH / 3) * 2.2f, 439 });
+    bestScoreText.setPosition({ (WINDOW_WIDTH / 3) * 2.2f, 455 });
     bestScoreText.setStyle(sf::Text::Bold);
     bestScoreText.setCharacterSize(50);
     bestScoreText.setFillColor(sf::Color::Black);
@@ -90,9 +97,9 @@ void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
     window.draw(shape);
 
     window.draw(timerText);
-    player1ScoreText.setPosition({ WINDOW_WIDTH / 6 ,5 });
+    player1ScoreText.setPosition({ WINDOW_WIDTH / 6 ,20 });
     window.draw(player1ScoreText);
-    player2ScoreText.setPosition({ ((WINDOW_WIDTH / 6) * 4.25f) ,5 });
+    player2ScoreText.setPosition({ ((WINDOW_WIDTH / 6) * 4.25f) ,20 });
     window.draw(player2ScoreText);
 
     for (std::unique_ptr<Wall>& wall : wallsList)
@@ -337,6 +344,7 @@ void GameManager::DrawMenu(sf::RenderWindow& window, sf::RectangleShape& shape)
     shape.setFillColor({ 208, 247, 255, 255 });
     window.draw(shape);
 
+    window.draw(credits);
     window.draw(playButton);
     window.draw(quitButton);
     window.draw(playText);
@@ -463,7 +471,7 @@ void GameManager::DrawRename(sf::RenderWindow& window, sf::RectangleShape& shape
     }
     winner.setPosition({ (WINDOW_WIDTH / 7), (WINDOW_HEIGHT / 5) });
     winner.setStyle(sf::Text::Bold);
-    winner.setCharacterSize(100);
+    winner.setCharacterSize(60);
     winner.setFillColor(sf::Color::Black);
 
     window.draw(winner);

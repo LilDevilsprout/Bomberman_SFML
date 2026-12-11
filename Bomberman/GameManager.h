@@ -42,7 +42,7 @@ class GameManager
 		sf::Text timerText = sf::Text (font, "");
 		sf::Text player1ScoreText = sf::Text(font, "");
 		sf::Text player2ScoreText = sf::Text(font, "");
-		sf::Text titleText = sf::Text(font, "");
+		sf::Text titleText = sf::Text(Titlefont, "");
 		sf::Text playText = sf::Text(font, "");
 		sf::Text quitText = sf::Text(font, "");
 		sf::RectangleShape playButton;
@@ -52,8 +52,7 @@ class GameManager
 		Bomb bomb;
 		Explosion explosion;
 		FilesManager filesManager;
-		// SoundManager soundManager;
-		// sf::SoundBuffer playerDeathSound;
+		SoundManager soundManager;
 		std::string scorePath;
 		sf::Text bestScoreText = sf::Text(font, "");
 		sf::Text credits = sf::Text(font, "");
