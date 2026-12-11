@@ -67,7 +67,7 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
     credits.setPosition({ (WINDOW_WIDTH / 2) - 320 ,300 });
     credits.setFont(font);
     credits.setCharacterSize(15);
-    credits.setFillColor(sf::Color::Black);
+    credits.setFillColor({15,72,184,255});
 
 #pragma endregion
 
