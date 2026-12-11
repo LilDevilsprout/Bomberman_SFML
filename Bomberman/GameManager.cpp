@@ -7,6 +7,8 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
 {
     ScreenFade::init();
 
+    soundManager.Music();
+
     font.openFromFile("pixel.ttf");
     Titlefont.openFromFile("pixelmania.ttf");
 

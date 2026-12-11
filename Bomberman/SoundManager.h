@@ -2,6 +2,7 @@
 #include <iostream>
 #include <SFML/Audio/Sound.hpp>
 #include <SFML/Audio/SoundBuffer.hpp>
+#include <SFML/Audio/Music.hpp>
 #include <vector>
 
 class SoundManager
@@ -12,6 +13,7 @@ public:
 	void Death();
 	void BombPlanted();
 	void Explosion();
+	void Music();
 
 private:
 	sf::SoundBuffer bufferDeath;
@@ -20,5 +22,6 @@ private:
 	std::unique_ptr<sf::Sound> soundBomb = std::make_unique<sf::Sound>(bufferBomb);
 	sf::SoundBuffer bufferExplosion;
 	std::unique_ptr<sf::Sound> soundExplosion = std::make_unique<sf::Sound>(bufferExplosion);
+	std::unique_ptr<sf::Music> music = std::make_unique<sf::Music>();
 };
 
