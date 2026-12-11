@@ -33,6 +33,11 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
         this->wallsList.push_back(std::move(wall));
     }
 
+    grass.setPosition({ 950, 250 });
+    grass.setSize({ 1600 , 800 });
+    grass.setOrigin({ grass.getSize().x / 2,  0});
+    grass.setFillColor({ 75, 200, 75, 255 });
+
 #pragma region Menu
 
     titleText.setString("BOMBER GUYS");
@@ -99,6 +104,7 @@ void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
 
     window.draw(shape);
 
+    window.draw(grass);
     window.draw(timerText);
     player1ScoreText.setPosition({ WINDOW_WIDTH / 6 ,20 });
     window.draw(player1ScoreText);

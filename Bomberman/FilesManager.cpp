@@ -51,11 +51,11 @@ bool FilesManager::hasHigherScore(std::string string1, std::string string2)
 		std::string val2 = string2.substr(sep2 + 2);
 		return std::stoi(val1) > std::stoi(val2);
 	}
-	else if (sep1 != std::string::npos && (string2.find("Égalité") || string1.find(" galit ")))
+	else if (sep1 != std::string::npos)
 	{
 		return true;
 	}
-	else if (sep2 != std::string::npos && (string1.find("Égalité") || string1.find(" galit ")))
+	else if (sep2 != std::string::npos)
 	{
 		return false;
 	}

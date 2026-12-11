@@ -48,6 +48,7 @@ class GameManager
 		sf::Text quitText = sf::Text(font, "");
 		sf::RectangleShape playButton;
 		sf::RectangleShape quitButton;
+		sf::RectangleShape grass;
 		Player player1;
 		Player player2;
 		Bomb bomb;
