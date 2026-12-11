@@ -1,13 +1,13 @@
 #include "Explosion.h"
 
 Explosion::Explosion()
-	:position({ 150.f , 150.f }), timer(0.f), timeUntilStopExplosion(1.5f), size({40, 40}), sizeLimite(500.f)/*, wallsList(wallsList)*/
+	:position({ 150.f , 150.f }), timer(0.f), timeUntilStopExplosion(1.5f), size({40, 40}), sizeLimite(500.f), I(0)/*, wallsList(wallsList)*/
 {
 	std::cout << "A Explosion has been created" << std::endl;
 }
 
 Explosion::Explosion(sf::Vector2f position, sf::Vector2f size, sf::Vector2f size2/*, std::vector<std::unique_ptr<Wall>> &wallsList)*/)
-	:position(position), timer(0.f), timeUntilStopExplosion(1.5f), size(size), size2(size2), sizeLimite(500.f)/*, wallsList(wallsList)*/
+	:position(position), timer(0.f), timeUntilStopExplosion(1.5f), size(size), size2(size2), sizeLimite(500.f), I(0)/*, wallsList(wallsList)*/
 {
 
 	std::cout << "A Explosion has been created at " << position.x << " , " << position.y << std::endl;
@@ -96,18 +96,23 @@ sf::Vector2f Explosion::GetPosition()
 
 void Explosion::Draw(sf::RenderWindow& window, std::vector<std::unique_ptr<Wall>> &wallsList)
 {
-	for(int i = 0; i<sizeLimite ; i++)
+	if(I < sizeLimite)
 	{
 		if (size.x <= sizeLimite && IsTouchingWallRight(wallsList) == false && IsTouchingWallRight(wallsList) == false)
 		{
-			size.x += 1.f;
+			size.x += I;
 		}
 		if(size2.y <= sizeLimite&& IsTouchingWallUp(wallsList) == false && IsTouchingWallDown(wallsList) == false)
 		{
-			size2.y += 1.f;
+			size2.y += I;
 		}
 		std::cout << size.x << "," << size.y << std::endl;
-		std::cout << i << std::endl;
+		std::cout << I << std::endl;
+		I += 0.4f;
+	}
+	else
+	{
+		I = 0;
 	}
 
 	sf::RectangleShape shape;

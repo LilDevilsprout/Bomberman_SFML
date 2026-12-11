@@ -21,6 +21,7 @@ class Explosion
 		sf::Vector2f size;
 		sf::Vector2f size2;
 		float sizeLimite;
+		float I;
 	private:
 		
 
