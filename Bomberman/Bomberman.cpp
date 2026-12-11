@@ -51,12 +51,18 @@ int main()
     while (window.isOpen())
     {
         float deltaTime = clock.restart().asSeconds();
+        sf::Event::TextEntered textEntered;
 
         // Input
         while (const std::optional event = window.pollEvent())
         {
             if (event->is<sf::Event::Closed>())
                 window.close();
+
+            if (event->is<sf::Event::TextEntered>())
+            {
+                textEntered = *(event->getIf<sf::Event::TextEntered>());
+            }
         }
 
         // close window on "escape" key pressed
@@ -67,33 +73,74 @@ int main()
         }
 
         // Game State
-        if (gameManager.currentState == GameState::isPlaying) // Is playing
+        switch (gameManager.currentState)
         {
-            // Update
-            gameManager.Update(deltaTime);
-            
-            // Draw
-            window.clear();
-            gameManager.Draw(window, shape);
-        }
-        else if (gameManager.currentState == GameState::onMenu)// Is in the menu
-        {
-            // Update
-            gameManager.UpdateMenu(deltaTime, window, 120.f);
+            case GameState::isPlaying:
+                // Update
+                gameManager.Update(deltaTime);
 
-            // Draw
-            window.clear();
-            gameManager.DrawMenu(window, shape);
-        }
-        else if (gameManager.currentState == GameState::onResult)
-        {
-            // Update
-            gameManager.Results(window, 120.f);
+                // Draw
+                window.clear();
+                gameManager.Draw(window, shape);
+                break;
 
-            // Draw
-            window.clear();
-            gameManager.DrawResults(window, shape);
+            case GameState::onMenu:
+                // Update
+                gameManager.UpdateMenu(deltaTime, window, 10.f);
+
+                // Draw
+                window.clear();
+                gameManager.DrawMenu(window, shape);
+                break;
+
+            case GameState::onResult:
+                // Update
+                gameManager.Results(window, 120.f);
+
+                // Draw
+                window.clear();
+                gameManager.DrawResults(window, shape);
+                break;
+
+            case GameState::onRename:
+                // Update
+                gameManager.UpdateRename(deltaTime, textEntered);
+
+                //Draw
+                window.clear();
+                gameManager.DrawRename(window, shape);
+
+            default:
+                break;
         }
+
+        // if (gameManager.currentState == GameState::isPlaying) // Is playing
+        // {
+        //     // Update
+        //     gameManager.Update(deltaTime);
+        //     
+        //     // Draw
+        //     window.clear();
+        //     gameManager.Draw(window, shape);
+        // }
+        // else if (gameManager.currentState == GameState::onMenu)// Is in the menu
+        // {
+        //     // Update
+        //     gameManager.UpdateMenu(deltaTime, window, 5.f);
+        // 
+        //     // Draw
+        //     window.clear();
+        //     gameManager.DrawMenu(window, shape);
+        // }
+        // else if (gameManager.currentState == GameState::onResult)
+        // {
+        //     // Update
+        //     gameManager.Results(window, 120.f);
+        // 
+        //     // Draw
+        //     window.clear();
+        //     gameManager.DrawResults(window, shape);
+        // }
         
         // Destroy
     }
