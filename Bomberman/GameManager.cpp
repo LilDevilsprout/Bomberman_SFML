@@ -126,8 +126,6 @@ void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
 
 void GameManager::Update(float deltaTime)
 {
-    sf::Sound sound(playerDeathSound);
-
     timer -= deltaTime;
     if (timer <= 0.f)
     {
@@ -161,8 +159,6 @@ void GameManager::Update(float deltaTime)
         }
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::E) && (player1.timer > player1.timeUntilBomb))
         {
-            sound.play();
-
             std::unique_ptr<Bomb> bomb = std::make_unique<Bomb>(player1.GetPosition() , sf::Vector2f{ 20, 20 }, 20.f);
             bombsList.push_back(std::move(bomb));
             player1.timer = 0.f;

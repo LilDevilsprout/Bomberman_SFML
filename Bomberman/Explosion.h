@@ -27,7 +27,6 @@ class Explosion
 
 		float sizeLimite;
 		float sizeLimite2;
-		float I;
 	private:
 		
 
