@@ -7,19 +7,21 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
 {
     ScreenFade::init();
 
-    font.openFromFile("arial.ttf");
+    font.openFromFile("pixel.ttf");
+    Titlefont.openFromFile("pixelmania.ttf");
 
-    timerText.setPosition({ (WINDOW_WIDTH / 2) - 25 ,5 });
+    timerText.setPosition({ (WINDOW_WIDTH / 2) - 25 ,10 });
     timerText.setStyle(sf::Text::Bold);
     timerText.setCharacterSize(50);
     timerText.setFillColor(sf::Color::Black);
 
-    player1ScoreText.setPosition({ WINDOW_WIDTH / 6 ,5 });
+
+    player1ScoreText.setPosition({ WINDOW_WIDTH / 6 ,10 });
     player1ScoreText.setStyle(sf::Text::Bold);
     player1ScoreText.setCharacterSize(50);
     player1ScoreText.setFillColor(sf::Color::Black);
 
-    player2ScoreText.setPosition({ ((WINDOW_WIDTH / 6) * 4.25f) ,5 });
+    player2ScoreText.setPosition({ ((WINDOW_WIDTH / 6) * 4.25f) ,10 });
     player2ScoreText.setStyle(sf::Text::Bold);
     player2ScoreText.setCharacterSize(50);
     player2ScoreText.setFillColor(sf::Color::Black);
@@ -31,10 +33,11 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
 
 #pragma region Menu
 
-    titleText.setString("Bomber Guys !");
-    titleText.setPosition({ (WINDOW_WIDTH / 2) - 150 ,20 });
+    titleText.setString("BOMBER GUYS");
+    titleText.setPosition({ (WINDOW_WIDTH / 2) - 620 ,120 });
+    titleText.setFont(Titlefont);
     titleText.setStyle(sf::Text::Bold);
-    titleText.setCharacterSize(50);
+    titleText.setCharacterSize(80);
     titleText.setFillColor(sf::Color::Black);
 
     playText.setString("Play");
@@ -59,6 +62,13 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
     quitButton.setPosition({ (WINDOW_WIDTH / 2), (WINDOW_HEIGHT / 2) + (playButton.getSize().y * 2) });
     quitButton.setFillColor(sf::Color{255, 125, 125});
 
+
+    credits.setString("Made By : Korentin Goyer, Sara Astuti-Aucher, Rudy Ansel");
+    credits.setPosition({ (WINDOW_WIDTH / 2) - 320 ,300 });
+    credits.setFont(font);
+    credits.setCharacterSize(15);
+    credits.setFillColor(sf::Color::Black);
+
 #pragma endregion
 
     scorePath = "score.txt";
@@ -77,9 +87,9 @@ void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
     window.draw(shape);
 
     window.draw(timerText);
-    player1ScoreText.setPosition({ WINDOW_WIDTH / 6 ,5 });
+    player1ScoreText.setPosition({ WINDOW_WIDTH / 6 ,20 });
     window.draw(player1ScoreText);
-    player2ScoreText.setPosition({ ((WINDOW_WIDTH / 6) * 4.25f) ,5 });
+    player2ScoreText.setPosition({ ((WINDOW_WIDTH / 6) * 4.25f) ,20 });
     window.draw(player2ScoreText);
 
     for (std::unique_ptr<Wall>& wall : wallsList)
@@ -121,7 +131,7 @@ void GameManager::Update(float deltaTime)
         }
         else
         {
-            result = "Égalité";
+            result = "ï¿½galitï¿½";
         }
 
         filesManager.InputFile(scorePath, result);
@@ -224,6 +234,8 @@ void GameManager::Update(float deltaTime)
     timerText.setString(std::to_string(int(timer)));
     player1ScoreText.setString("Player 1 : " + std::to_string(int(player1.score)));
     player2ScoreText.setString("Player 2 : " + std::to_string(int(player2.score)));
+
+
 
     //Bomb Manager : 
 
@@ -328,6 +340,7 @@ void GameManager::DrawMenu(sf::RenderWindow& window, sf::RectangleShape& shape)
     shape.setFillColor({ 208, 247, 255, 255 });
     window.draw(shape);
 
+    window.draw(credits);
     window.draw(playButton);
     window.draw(quitButton);
     window.draw(playText);
