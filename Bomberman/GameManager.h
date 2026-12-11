@@ -38,6 +38,7 @@ class GameManager
 		std::vector<std::unique_ptr<Bomb>> bombsList;
 		std::vector<std::unique_ptr<Explosion>> explosionList;
 		sf::Font font;
+		sf::Font Titlefont;
 		sf::Text timerText = sf::Text (font, "");
 		sf::Text player1ScoreText = sf::Text(font, "");
 		sf::Text player2ScoreText = sf::Text(font, "");
@@ -51,14 +52,16 @@ class GameManager
 		Bomb bomb;
 		Explosion explosion;
 		FilesManager filesManager;
-		SoundManager soundManager;
-		sf::SoundBuffer playerDeathSound;
+		// SoundManager soundManager;
+		// sf::SoundBuffer playerDeathSound;
 		std::string scorePath;
 		sf::Text bestScoreText = sf::Text(font, "");
+		sf::Text credits = sf::Text(font, "");
 		std::string strName;
 		sf::Text newName = sf::Text(font, "");
 		float timerBackspace;
 		float cooldownBackspace;
+
 		float WINDOW_HEIGHT;
 		float WINDOW_WIDTH;
 };
