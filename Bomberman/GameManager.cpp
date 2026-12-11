@@ -102,7 +102,7 @@ void GameManager::Draw(sf::RenderWindow& window, sf::RectangleShape& shape)
 
     for (std::unique_ptr<Explosion>& explosion : explosionList)
     {
-        explosion->Draw(window);
+        explosion->Draw(window, wallsList);
     }
 
     player1.Draw(&window);
@@ -224,7 +224,7 @@ void GameManager::Update(float deltaTime)
         if (bombsList[i]->timer >= bombsList[i]->timeUntilExplode)
         {
 
-            std::unique_ptr<Explosion> explosion = std::make_unique<Explosion>(bombsList[i]->GetPosition() , sf::Vector2f{ 500, 50 },sf::Vector2f{ 50, 500 });
+            std::unique_ptr<Explosion> explosion = std::make_unique<Explosion>(bombsList[i]->GetPosition() , sf::Vector2f{ 1, 50 },sf::Vector2f{ 50, 1 });
             explosionList.push_back(std::move(explosion));
 
             bombsList[i]->~Bomb();
