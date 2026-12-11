@@ -13,6 +13,7 @@ SoundManager::SoundManager() {
     if (bufferExplosion.loadFromFile("Grenade.wav")) {
         soundExplosion->setBuffer(bufferExplosion);
     }
+    music->openFromFile("Network_v001.ogg");
 }
 
 void SoundManager::Death()
@@ -28,4 +29,11 @@ void SoundManager::BombPlanted()
 void SoundManager::Explosion()
 {
     soundExplosion->play();
+}
+
+void SoundManager::Music()
+{
+    music->setVolume(50);
+    music->setLooping(true);
+    music->play();
 }
