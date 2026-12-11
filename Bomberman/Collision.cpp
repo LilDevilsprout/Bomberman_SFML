@@ -18,6 +18,15 @@ float Collision::sdRoundBox(sf::Vector2f center, sf::Vector2f size, float rayon)
 	float distance = fmin(fmax(q.x, q.y), 0.0f) + std::hypotf(fmax(q.x, 0.0f), fmax(q.y, 0.0f)) - rayon;
 	return distance;
 }
+float Collision::sdRoundBoxExplo(sf::Vector2f center, sf::Vector2f size, float rayon)
+{
+	sf::Vector2f q;
+	q.x = abs(center.x) - (size.x );
+	q.y = abs(center.y) - (size.y );
+
+	float distance = fmin(fmax(q.x, q.y), 0.0f) + std::hypotf(fmax(q.x, 0.0f), fmax(q.y, 0.0f)) - rayon;
+	return distance;
+}
 
 Collision::CollisionSide Collision::checkCircleRectCollision(const sf::CircleShape& circle, const sf::RectangleShape& rect, sf::CircleShape* debug) {
 	// 1. Get world bounds and circle center
