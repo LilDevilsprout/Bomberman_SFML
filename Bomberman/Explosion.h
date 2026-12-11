@@ -6,7 +6,7 @@ class Explosion
 {
     public:
 		Explosion();
-		Explosion(sf::Vector2f position, sf::Vector2f size, sf::Vector2f size2/*, std::vector<std::unique_ptr<Wall>> &wallsList)*/);
+		Explosion(sf::Vector2f position, sf::Vector2f size, sf::Vector2f size2, sf::Vector2f size3, sf::Vector2f size4/*, std::vector<std::unique_ptr<Wall>> &wallsList)*/);
 		~Explosion();
 		bool IsTouchingWallRight(std::vector<std::unique_ptr<Wall>> &wallsList);
 		bool IsTouchingWallLeft(std::vector<std::unique_ptr<Wall>> &wallsList);
@@ -20,7 +20,13 @@ class Explosion
 		sf::Vector2f position;
 		sf::Vector2f size;
 		sf::Vector2f size2;
+		sf::Vector2f size3;
+		sf::Vector2f size4;
+
+
+
 		float sizeLimite;
+		float sizeLimite2;
 		float I;
 	private:
 		
