@@ -1,5 +1,0 @@
-Dev : 62
-Kor : 3
-bob : 1
-Tie at 0
-Tie at 1
