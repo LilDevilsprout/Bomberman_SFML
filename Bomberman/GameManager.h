@@ -7,12 +7,14 @@
 #include "Wall.h"
 #include "ScreenFade.h"
 #include "FilesManager.h"
+#include "SoundManager.h"
 
 enum class GameState
 {
 	onMenu,
 	isPlaying,
-	onResult
+	onRename,
+	onResult,
 };
 
 class GameManager
@@ -25,6 +27,8 @@ class GameManager
 		void Results(sf::RenderWindow& window, float timer);
 		void DrawMenu(sf::RenderWindow& window, sf::RectangleShape& shape);
 		void DrawResults(sf::RenderWindow& window, sf::RectangleShape& shape);
+		void UpdateRename(float deltaTime, sf::Event::TextEntered& text);
+		void DrawRename(sf::RenderWindow& window, sf::RectangleShape& shape);
 		GameState currentState;
 		
 	private:
@@ -48,9 +52,16 @@ class GameManager
 		Bomb bomb;
 		Explosion explosion;
 		FilesManager filesManager;
+		// SoundManager soundManager;
+		// sf::SoundBuffer playerDeathSound;
 		std::string scorePath;
 		sf::Text bestScoreText = sf::Text(font, "");
 		sf::Text credits = sf::Text(font, "");
+		std::string strName;
+		sf::Text newName = sf::Text(font, "");
+		float timerBackspace;
+		float cooldownBackspace;
+
 		float WINDOW_HEIGHT;
 		float WINDOW_WIDTH;
 };

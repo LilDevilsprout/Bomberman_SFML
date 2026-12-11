@@ -10,6 +10,7 @@
     <ClCompile Include="Wall.cpp" />
     <ClCompile Include="ScreenFade.cpp" />
     <ClCompile Include="FilesManager.cpp" />
+    <ClCompile Include="SoundManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Bomb.h" />
@@ -20,5 +21,6 @@
     <ClInclude Include="Wall.h" />
     <ClInclude Include="ScreenFade.h" />
     <ClInclude Include="FilesManager.h" />
+    <ClInclude Include="SoundManager.h" />
   </ItemGroup>
 </Project>

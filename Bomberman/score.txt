@@ -1,5 +1,4 @@
-Player 1 : 2
-Player 2 : 1
-Player 1 : 1
-Player 2 : 1
-Égalité
+Dev : 62
+Kor : 3
+Tie at 0
+Tie at 1
