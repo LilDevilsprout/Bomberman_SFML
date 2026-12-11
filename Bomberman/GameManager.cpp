@@ -10,18 +10,17 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
     font.openFromFile("pixel.ttf");
     Titlefont.openFromFile("pixelmania.ttf");
 
-    timerText.setPosition({ (WINDOW_WIDTH / 2) - 25 ,10 });
+    timerText.setPosition({ (WINDOW_WIDTH / 2) - 25 ,20 });
     timerText.setStyle(sf::Text::Bold);
     timerText.setCharacterSize(50);
     timerText.setFillColor(sf::Color::Black);
 
-
-    player1ScoreText.setPosition({ WINDOW_WIDTH / 6 ,10 });
+    player1ScoreText.setPosition({ WINDOW_WIDTH / 6 ,5 });
     player1ScoreText.setStyle(sf::Text::Bold);
     player1ScoreText.setCharacterSize(50);
     player1ScoreText.setFillColor(sf::Color::Black);
 
-    player2ScoreText.setPosition({ ((WINDOW_WIDTH / 6) * 4.25f) ,10 });
+    player2ScoreText.setPosition({ ((WINDOW_WIDTH / 6) * 4.25f) ,5 });
     player2ScoreText.setStyle(sf::Text::Bold);
     player2ScoreText.setCharacterSize(50);
     player2ScoreText.setFillColor(sf::Color::Black);
@@ -34,14 +33,13 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
 #pragma region Menu
 
     titleText.setString("BOMBER GUYS");
-    titleText.setPosition({ (WINDOW_WIDTH / 2) - 620 ,120 });
-    titleText.setFont(Titlefont);
+    titleText.setPosition({ (WINDOW_WIDTH / 2) - 620, 120 });
     titleText.setStyle(sf::Text::Bold);
     titleText.setCharacterSize(80);
     titleText.setFillColor(sf::Color::Black);
 
     playText.setString("Play");
-    playText.setPosition({ (WINDOW_WIDTH / 2) - 60, (WINDOW_HEIGHT / 2) - 30});
+    playText.setPosition({ (WINDOW_WIDTH / 2) - 90, (WINDOW_HEIGHT / 2) - 30});
     playText.setStyle(sf::Text::Bold);
     playText.setCharacterSize(50);
     playText.setFillColor(sf::Color::Black);
@@ -52,7 +50,7 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
     playButton.setFillColor(sf::Color{ 125, 255, 125 });
 
     quitText.setString("Quit");
-    quitText.setPosition({ (WINDOW_WIDTH / 2) - 60, (WINDOW_HEIGHT / 2) + (playButton.getSize().y * 2) - 30 });
+    quitText.setPosition({ (WINDOW_WIDTH / 2) - 80, (WINDOW_HEIGHT / 2) + (playButton.getSize().y * 2) - 30 });
     quitText.setStyle(sf::Text::Bold);
     quitText.setCharacterSize(50);
     quitText.setFillColor(sf::Color::Black);
@@ -62,12 +60,11 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
     quitButton.setPosition({ (WINDOW_WIDTH / 2), (WINDOW_HEIGHT / 2) + (playButton.getSize().y * 2) });
     quitButton.setFillColor(sf::Color{255, 125, 125});
 
-
     credits.setString("Made By : Korentin Goyer, Sara Astuti-Aucher, Rudy Ansel");
-    credits.setPosition({ (WINDOW_WIDTH / 2) - 320 ,300 });
+    credits.setPosition({ (WINDOW_WIDTH / 2) - 340 ,300 });
     credits.setFont(font);
-    credits.setCharacterSize(15);
-    credits.setFillColor({15,72,184,255});
+    credits.setCharacterSize(20);
+    credits.setFillColor({ 15,72,184,255 });
 
 #pragma endregion
 
@@ -75,7 +72,7 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
 
     scorePath = "score.txt";
 
-    bestScoreText.setPosition({ (WINDOW_WIDTH / 3) * 2.2f, 439 });
+    bestScoreText.setPosition({ (WINDOW_WIDTH / 3) * 2.2f, 455 });
     bestScoreText.setStyle(sf::Text::Bold);
     bestScoreText.setCharacterSize(50);
     bestScoreText.setFillColor(sf::Color::Black);
@@ -89,12 +86,6 @@ GameManager::GameManager(float timer, Player player1, Player player2, std::vecto
     cooldownBackspace = 0.3f;
 
 #pragma endregion
-
-// #pragma region Sound
-
-//     playerDeathSound.loadFromFile("JellyWobble.wav");
-
-// #pragma endregion
 
 }
 
@@ -169,6 +160,8 @@ void GameManager::Update(float deltaTime)
         }
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::E) && (player1.timer > player1.timeUntilBomb))
         {
+            soundManager.BombPlanted();
+
             std::unique_ptr<Bomb> bomb = std::make_unique<Bomb>(player1.GetPosition() , sf::Vector2f{ 20, 20 }, 20.f);
             bombsList.push_back(std::move(bomb));
             player1.timer = 0.f;
@@ -216,7 +209,7 @@ void GameManager::Update(float deltaTime)
 
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::P)  && (player2.timer > player2.timeUntilBomb))
         {
-            //soundManager.PlaySound("Blip.wav");
+            soundManager.BombPlanted();
 
             std::unique_ptr<Bomb> bomb = std::make_unique<Bomb>(player2.GetPosition() , sf::Vector2f{ 20, 20 }, 20.f);
             bombsList.push_back(std::move(bomb));
@@ -242,8 +235,6 @@ void GameManager::Update(float deltaTime)
     player1ScoreText.setString("Player 1 : " + std::to_string(int(player1.score)));
     player2ScoreText.setString("Player 2 : " + std::to_string(int(player2.score)));
 
-
-
     //Bomb Manager : 
 
     for(int i = 0 ; i < bombsList.size(); i++)
@@ -256,7 +247,7 @@ void GameManager::Update(float deltaTime)
             std::unique_ptr<Explosion> explosion = std::make_unique<Explosion>(bombsList[i]->GetPosition() , sf::Vector2f{ 1.f, 50.f }, sf::Vector2f{ 50.f, 1.f }, sf::Vector2f{ -1.f, 50.f }, sf::Vector2f{ 50.f, -1.f });
             explosionList.push_back(std::move(explosion));
 
-            //soundManager.PlaySound("Grenade.wav");
+            soundManager.Explosion();
 
             bombsList[i]->~Bomb();
 
@@ -277,7 +268,7 @@ void GameManager::Update(float deltaTime)
 
     if (player1.GetIsAlive() == false)
     {
-        //soundManager.PlaySound("JellyWobble.wav");
+        soundManager.Death();
 
         player1.SetPosition(sf::Vector2f{ 195, 300 });
         player2.SetPosition(sf::Vector2f{ 1680, 890 });
@@ -297,7 +288,7 @@ void GameManager::Update(float deltaTime)
 
     }else if(player2.GetIsAlive() == false)
     {
-        //soundManager.PlaySound("JellyWobble.wav");
+        soundManager.Death();
 
         player1.SetPosition(sf::Vector2f{ 195, 300 });
         player2.SetPosition(sf::Vector2f{ 1680, 890 });
@@ -463,14 +454,27 @@ void GameManager::UpdateRename(float deltaTime, sf::Event::TextEntered& text)
         currentState = GameState::onResult;
     }
     newName.setString(strName);
-
 }
 
 void GameManager::DrawRename(sf::RenderWindow& window, sf::RectangleShape& shape)
 {
+    sf::Text winner(font, "");
     window.clear();
     window.draw(shape);
-    // add text "Victorious one enter your name : " above
+    if (player1.score > player2.score)
+    {
+        winner.setString("Player 1 Won, enter your name :");
+    }
+    else
+    {
+        winner.setString("Player 2 Won, enter your name :");
+    }
+    winner.setPosition({ (WINDOW_WIDTH / 7), (WINDOW_HEIGHT / 5) });
+    winner.setStyle(sf::Text::Bold);
+    winner.setCharacterSize(60);
+    winner.setFillColor(sf::Color::Black);
+
+    window.draw(winner);
     window.draw(newName);
 
     window.display();

@@ -1,16 +1,24 @@
-// #pragma once
-// #include <iostream>
-// #include <SFML/Audio.hpp>
+#pragma once
+#include <iostream>
+#include <SFML/Audio/Sound.hpp>
+#include <SFML/Audio/SoundBuffer.hpp>
+#include <vector>
 
-// class SoundManager
-// {
-// 	public:
-// 		SoundManager();
-// 		~SoundManager();
-// 		void PlaySound(std::string path);
-// 		void PlayMusic(std::string path, bool isLooping);
-// 	private:
-// 		sf::SoundBuffer tryBuff;
-// 		//sf::Sound trySound; // need buffer to construct
-// };
+class SoundManager
+{
+public:
+	SoundManager();
+
+	void Death();
+	void BombPlanted();
+	void Explosion();
+
+private:
+	sf::SoundBuffer bufferDeath;
+	std::unique_ptr<sf::Sound> soundDeath = std::make_unique<sf::Sound>(bufferDeath);
+	sf::SoundBuffer bufferBomb;
+	std::unique_ptr<sf::Sound> soundBomb = std::make_unique<sf::Sound>(bufferBomb);
+	sf::SoundBuffer bufferExplosion;
+	std::unique_ptr<sf::Sound> soundExplosion = std::make_unique<sf::Sound>(bufferExplosion);
+};
 
