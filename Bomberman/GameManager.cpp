@@ -318,8 +318,6 @@ void GameManager::Update(float deltaTime)
             explosionList.clear();
         }
     }
-
-
 }
 
 void GameManager::UpdateMenu(float deltaTime, sf::RenderWindow& window, float timer)
@@ -345,6 +343,19 @@ void GameManager::UpdateMenu(float deltaTime, sf::RenderWindow& window, float ti
         {
             window.close();
         }
+    }
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Enter))
+    {
+        player1.SetPosition(sf::Vector2f{ 195, 300 });
+        player2.SetPosition(sf::Vector2f{ 1680, 890 });
+        ScreenFade::instantInToOut({ 208, 247, 255 });
+        currentState = GameState::isPlaying;
+    }
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Delete))
+    {
+        window.close();
     }
 }
 
@@ -402,6 +413,19 @@ void GameManager::Results(sf::RenderWindow& window, float timer)
         {
             window.close();
         }
+    }
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Enter))
+    {
+        player1.SetPosition(sf::Vector2f{ 195, 300 });
+        player2.SetPosition(sf::Vector2f{ 1680, 890 });
+        ScreenFade::instantInToOut({ 208, 247, 255 });
+        currentState = GameState::isPlaying;
+    }
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Delete))
+    {
+        window.close();
     }
 }
 
