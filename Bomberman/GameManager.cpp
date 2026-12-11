@@ -210,7 +210,7 @@ void GameManager::Update(float deltaTime)
         if (bombsList[i]->timer >= bombsList[i]->timeUntilExplode)
         {
 
-            std::unique_ptr<Explosion> explosion = std::make_unique<Explosion>(bombsList[i]->GetPosition() , sf::Vector2f{ 1, 50 },sf::Vector2f{ 50, 1 });
+            std::unique_ptr<Explosion> explosion = std::make_unique<Explosion>(bombsList[i]->GetPosition() , sf::Vector2f{ 1.f, 50.f }, sf::Vector2f{ 50.f, 1.f }, sf::Vector2f{ -1.f, 50.f }, sf::Vector2f{ 50.f, -1.f });
             explosionList.push_back(std::move(explosion));
 
             bombsList[i]->~Bomb();

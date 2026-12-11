@@ -28,7 +28,8 @@ void Bomb::Draw(sf::RenderWindow& window)
 	shape.setRadius(radiusSize);
 	shape.setOrigin(size);
 	shape.setPosition(position);
-	shape.setFillColor({168,0,0,255});
+	shape.setFillColor({1,1,1,255});
 	window.draw(shape);
 	
+
 }
