@@ -1,7 +1,7 @@
 #include "Player.h"
 
 Player::Player()
-	:position({ 150.f , 150.f }), isAlive(true), canDropBomb(true), timer(0.f), timeUntilBomb(1.5f), radius(150), speed(500), score(0)
+	:position({ 150.f , 150.f }), isAlive(true), canDropBomb(true), timer(0.f), timeUntilBomb(0.5f), radius(150), speed(500), score(0)
 {
 	thisShape.setOrigin({ radius, radius });
 	thisShape.setRadius(radius);
@@ -12,7 +12,7 @@ Player::Player()
 }
 
 Player::Player(sf::Vector2f position, float radius, sf::Color color)
-	:position(position), isAlive(true), canDropBomb(true), timer(0.f), timeUntilBomb(1.5f), radius(radius), speed(500), score(0)
+	:position(position), isAlive(true), canDropBomb(true), timer(0.f), timeUntilBomb(0.90f), radius(radius), speed(500), score(0)
 {
 	thisShape.setOrigin({ radius, radius });
 	thisShape.setRadius(radius);

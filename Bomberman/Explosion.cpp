@@ -7,7 +7,7 @@ Explosion::Explosion()
 }
 
 Explosion::Explosion(sf::Vector2f position, sf::Vector2f size, sf::Vector2f size2, sf::Vector2f size3, sf::Vector2f size4/*, std::vector<std::unique_ptr<Wall>> &wallsList)*/)
-	:position(position), timer(0.f), timeUntilStopExplosion(1.5f), size(size), size2(size2), size3(size3), size4(size4), sizeLimite(250.f),sizeLimite2(-250.f)/*, wallsList(wallsList)*/
+	:position(position), timer(0.f), timeUntilStopExplosion(1.f), size(size), size2(size2), size3(size3), size4(size4), sizeLimite(250.f),sizeLimite2(-250.f)/*, wallsList(wallsList)*/
 {
 
 	std::cout << "A Explosion has been created at " << position.x << " , " << position.y << std::endl;
